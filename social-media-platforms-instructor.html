@@ -3,130 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Bash Brief — Instructor</title>
+<title>The Bash Brief · Instructor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --red:#CC0000; --red-dk:#990000;
-  --gold:#C87D00; --gold-bd:#F0B429; --gold-bg:#FEF8EC;
-  --dark:#1A1A2E; --green:#166534; --teal:#0F5264;
-  --bg:#F5F4F1; --surface:#FFFFFF;
-  --border:#E2E0DA; --border2:#CCC9C0;
-  --text:#1A1A2E; --muted:#6B6B80; --light:#F0EEE9;
+  --scarlet:#D00000;--scarlet-dark:#A10000;
+  --cream:#FEFDFA;--panel:#F6F2E9;
+  --ink:#1F1F1F;--muted:#5C5C5C;--line:#DDD6C8;
+  --ok:#2E7D32;--warn:#B26A00;--info:#1F5F99;
+  --err:#B00020;
 }
-body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font-size:16px;min-height:100vh;}
+body{font-family:'Source Sans 3',Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:18px;line-height:1.45;min-height:100vh;}
+b,strong{font-weight:700;}
 
-/* TOPBAR */
-.topbar{background:var(--dark);display:flex;align-items:center;gap:.75rem;padding:0 1.25rem;height:52px;position:sticky;top:0;z-index:100;}
-.topbar-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.25rem;font-weight:700;color:#fff;letter-spacing:.04em;}
-.topbar-logo em{color:var(--red);font-style:normal;}
-.topbar-badge{background:var(--red);color:#fff;font-size:.7rem;font-weight:700;padding:.2rem .55rem;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;}
-.topbar-phase{margin-left:auto;font-size:.85rem;color:#8888AA;letter-spacing:.04em;}
-.pdots{display:flex;gap:.35rem;margin-left:.75rem;}
-.pdot{width:9px;height:9px;border-radius:50%;background:#333355;transition:background .3s;}
-.pdot.active{background:var(--gold-bd);}
-.pdot.done{background:var(--green);}
+/* TOP BAR (standard MRKT 441 look) */
+.topbar{background:var(--scarlet);color:#fff;display:flex;align-items:center;gap:1rem;padding:.6rem 1.5rem;min-height:64px;position:sticky;top:0;z-index:100;flex-wrap:wrap;}
+.tb-course{font-weight:700;font-size:1.25rem;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+.tb-activity{font-weight:700;font-size:1.15rem;}
+.topbar-badge{background:#fff;color:var(--scarlet);font-size:.78rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;letter-spacing:.06em;text-transform:uppercase;}
+.topbar-phase{font-size:1rem;opacity:.95;}
+.pdots{display:flex;gap:.4rem;}
+.pdot{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);}
+.pdot.active{background:#fff;}
+.pdot.done{background:var(--scarlet-dark);border-color:#fff;}
 
 /* LAYOUT */
-.layout{display:grid;grid-template-columns:1fr 320px;min-height:calc(100vh - 52px);}
-.left{padding:1.25rem;display:flex;flex-direction:column;gap:1rem;overflow-y:auto;}
-.right{background:var(--surface);border-left:1px solid var(--border);padding:1rem;overflow-y:auto;}
+.layout{display:grid;grid-template-columns:1fr 360px;min-height:calc(100vh - 64px);}
+.left{padding:1.25rem 1.5rem;display:flex;flex-direction:column;gap:1.1rem;overflow-y:auto;}
+.right{background:#fff;border-left:1px solid var(--line);padding:1rem;overflow-y:auto;}
+@media (max-width:900px){ .layout{grid-template-columns:1fr;} .right{border-left:none;border-top:1px solid var(--line);} }
 
 /* CONTROL CARD */
-.ctrl-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
-.ctrl-head{background:var(--dark);display:flex;align-items:center;gap:.75rem;padding:.85rem 1.1rem;}
-.ctrl-badge{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:3px;color:#fff;}
-.bg-green{background:var(--green);}.bg-teal{background:var(--teal);}.bg-gold{background:var(--gold);}.bg-red{background:var(--red);}
-.ctrl-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;flex:1;}
-.ctrl-timer{font-family:'Barlow Condensed',sans-serif;font-size:2.5rem;font-weight:700;color:var(--gold-bd);font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
-.ctrl-timer.urgent{color:#F87171;animation:pulse .8s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
-.prog-track{height:4px;background:var(--border);}
-.prog-fill{height:100%;background:var(--red);transition:width 1s linear;}
-.ctrl-body{padding:1rem 1.1rem;}
-.ctrl-desc{font-size:.9rem;color:var(--muted);margin-bottom:.85rem;line-height:1.6;}
-.phase-btn-row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
-.phase-btn{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.04em;padding:.55rem 1.1rem;border-radius:5px;cursor:pointer;border:2px solid var(--border2);background:var(--surface);color:var(--text);transition:all .15s;display:flex;align-items:center;gap:.4rem;}
-.phase-btn:hover{border-color:var(--gold-bd);background:var(--gold-bg);}
-.phase-btn.primary{background:var(--red);color:#fff;border-color:var(--red);}
-.phase-btn.primary:hover{background:var(--red-dk);}
-.phase-btn.gold{background:var(--gold);color:#fff;border-color:var(--gold);}
-.phase-btn.gold:hover{background:var(--gold-bd);}
-#student-url{color:var(--red);font-size:.88rem;font-weight:600;word-break:break-all;}
+.ctrl-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.ctrl-head{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;flex-wrap:wrap;}
+.ctrl-badge{font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .65rem;border-radius:4px;color:#fff;background:var(--scarlet);}
+.bg-green,.bg-teal,.bg-gold,.bg-red{background:var(--scarlet);}
+.ctrl-title{font-size:2rem;font-weight:700;flex:1;line-height:1.15;min-width:12rem;}
+.ctrl-timer{font-size:5rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;letter-spacing:-.01em;}
+.ctrl-timer.warn{color:var(--warn);}
+.prog-track{height:6px;background:var(--line);}
+.prog-fill{height:100%;background:var(--scarlet);transition:width 1s linear;}
+.ctrl-body{padding:1rem 1.25rem;}
+.ctrl-desc{font-size:1.15rem;color:var(--ink);margin-bottom:1rem;line-height:1.55;}
+.ctrl-desc .k{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.15rem;}
+.join-line{background:var(--panel);border-left:4px solid var(--info);border-radius:0 8px 8px 0;padding:.6rem .9rem;font-size:1.05rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.35rem 1.5rem;align-items:center;}
+#student-url{color:var(--scarlet);font-weight:700;word-break:break-all;}
+.setting{display:flex;align-items:center;gap:.5rem;font-size:1rem;}
+.setting select{font-family:inherit;font-size:1rem;font-weight:700;padding:.25rem .4rem;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);}
+.phase-btn-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;}
+.phase-btn{font-family:inherit;font-size:1.1rem;font-weight:700;padding:.6rem 1.2rem;border-radius:8px;cursor:pointer;border:2px solid var(--scarlet);background:#fff;color:var(--scarlet);display:flex;align-items:center;gap:.4rem;}
+.phase-btn:hover{background:#FFF5F5;}
+.phase-btn.primary,.phase-btn.gold{background:var(--scarlet);color:#fff;border-color:var(--scarlet);}
+.phase-btn.primary:hover,.phase-btn.gold:hover{background:var(--scarlet-dark);border-color:var(--scarlet-dark);}
+.phase-btn.reset{margin-left:auto;border-color:var(--line);color:var(--muted);font-size:.95rem;}
+.phase-btn.reset:hover{border-color:var(--err);color:var(--err);background:#fff;}
 
 /* SUBMISSIONS */
-.sec-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
-.sec-head{display:flex;align-items:center;padding:.75rem 1.1rem;border-bottom:1px solid var(--border);background:var(--light);}
-.sec-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
-.sub-card{border-bottom:1px solid var(--border);padding:.85rem 1.1rem;}
+.sec-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.sec-head{display:flex;align-items:center;padding:.75rem 1.25rem;border-bottom:1px solid var(--line);background:var(--panel);}
+.sec-label{font-size:.9rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+.sub-card{border-bottom:1px solid var(--line);padding:.85rem 1.25rem;}
 .sub-card:last-child{border-bottom:none;}
-.sub-card-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem;}
-.sub-team-tag{font-size:.75rem;font-weight:700;padding:.2rem .5rem;border-radius:3px;color:#fff;flex-shrink:0;}
-.sub-task-lbl{font-size:.88rem;font-weight:600;color:var(--text);flex:1;}
-.sub-answers{font-size:.88rem;color:var(--muted);line-height:1.6;margin-bottom:.5rem;max-height:72px;overflow:hidden;}
+.sub-card-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;}
+.sub-team-tag{font-size:.85rem;font-weight:700;padding:.2rem .55rem;border-radius:4px;color:#fff;flex-shrink:0;}
+.sub-task-lbl{font-size:1rem;font-weight:700;color:var(--ink);flex:1;}
+.sub-answers{font-size:1rem;color:var(--ink);line-height:1.55;margin-bottom:.5rem;max-height:80px;overflow:hidden;}
 .sub-answers.exp{max-height:none;}
 .sub-answers.hidden{display:none;}
-.expand-lnk{background:none;border:none;color:var(--gold);font-size:.78rem;cursor:pointer;padding:0;margin-bottom:.5rem;}
+.expand-lnk{background:none;border:none;color:var(--info);font-size:.9rem;font-weight:700;cursor:pointer;padding:0;margin-bottom:.5rem;font-family:inherit;}
 .expand-lnk.hidden{display:none;}
-.approve-row{display:flex;align-items:flex-end;gap:.6rem;margin-top:.5rem;}
-.asel{background:var(--bg);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.9rem;padding:.38rem .5rem;outline:none;cursor:pointer;}
-.asel:focus{border-color:var(--gold-bd);}
-.ok-btn{background:var(--green);color:#fff;border:none;border-radius:4px;padding:.42rem .8rem;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;letter-spacing:.03em;}
-.ok-btn:hover{opacity:.9;}
-.no-btn{background:none;border:1px solid var(--border2);color:var(--muted);border-radius:4px;padding:.42rem .65rem;font-size:.88rem;cursor:pointer;}
-.no-btn:hover{border-color:var(--red);color:var(--red);}
-.spinner{width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--gold);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0;}
-@keyframes spin{to{transform:rotate(360deg);}}
-.spin-wrap{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);padding:.4rem 0;}
-.empty-note{padding:.85rem 1.1rem;font-size:.9rem;color:var(--muted);}
+.small-btn{background:#fff;border:2px solid var(--scarlet);color:var(--scarlet);border-radius:6px;padding:.2rem .65rem;font-size:.9rem;font-weight:700;cursor:pointer;font-family:inherit;}
+.empty-note{padding:.85rem 1.25rem;font-size:1rem;color:var(--muted);}
 
 /* TEAMS PANEL */
-.right .sec-label{display:block;font-family:'Barlow Condensed',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:.65rem .85rem;border-bottom:1px solid var(--border);}
-.team-row{display:flex;align-items:center;gap:.5rem;padding:.65rem .85rem;border-bottom:1px solid var(--border);font-size:.9rem;}
-.team-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
-.team-name{flex:1;font-weight:600;}
+.right .sec-label{display:block;padding:.65rem .85rem;border-bottom:1px solid var(--line);}
+.team-row{display:flex;align-items:center;gap:.55rem;padding:.7rem .85rem;border-bottom:1px solid var(--line);font-size:1rem;}
+.team-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+.team-name{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .score-cols{display:flex;gap:.35rem;align-items:center;}
-.score-box{background:var(--light);border:1px solid var(--border);border-radius:3px;font-size:.75rem;text-align:center;min-width:38px;padding:.18rem .3rem;font-weight:600;color:var(--muted);}
-.score-box.has{background:var(--gold-bg);border-color:var(--gold-bd);color:var(--gold);}
-.total-score{font-family:'Barlow Condensed',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold);min-width:28px;text-align:right;}
-.pitch-inp{width:44px;background:var(--bg);border:1px solid var(--border2);border-radius:3px;color:var(--text);font-size:.82rem;padding:.2rem .35rem;text-align:center;outline:none;}
-.pitch-inp:focus{border-color:var(--gold-bd);}
+.score-box{background:var(--panel);border:1px solid var(--line);border-radius:4px;font-size:.9rem;text-align:center;min-width:42px;padding:.15rem .3rem;font-weight:700;color:var(--muted);}
+.score-box.has{background:#EEF6EE;border-color:var(--ok);color:var(--ok);}
+.total-score{font-size:1.5rem;font-weight:700;color:var(--ink);min-width:34px;text-align:right;}
+.pitch-inp{width:50px;background:#fff;border:1px solid var(--line);border-radius:4px;color:var(--ink);font-family:inherit;font-size:1rem;padding:.2rem .3rem;text-align:center;outline:none;}
+.pitch-inp:focus{border-color:var(--info);}
+.panel-note{font-size:.88rem;color:var(--muted);padding:.55rem .85rem;line-height:1.4;}
 
 /* VOTE PANEL */
-.vote-row-item{padding:.65rem .85rem;border-bottom:1px solid var(--border);}
+.vote-row-item{padding:.7rem .85rem;border-bottom:1px solid var(--line);}
 .vote-row-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;}
-.vbar-wrap{height:6px;background:var(--border);border-radius:3px;overflow:hidden;}
-.vbar{height:100%;background:var(--gold-bd);border-radius:3px;transition:width .4s;}
-.vote-pts{font-size:.78rem;font-weight:700;color:var(--gold);min-width:40px;text-align:right;}
-.vote-count{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--gold);min-width:28px;text-align:center;}
+.vbar-wrap{height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+.vbar{height:100%;background:var(--scarlet);border-radius:4px;transition:width .4s;}
+.vote-pts{font-size:.9rem;font-weight:700;color:var(--muted);min-width:48px;text-align:right;}
+.vote-count{font-size:1.5rem;font-weight:700;color:var(--ink);min-width:30px;text-align:center;}
 
 /* FINAL */
-.final-table{width:100%;border-collapse:collapse;font-size:.9rem;}
-.final-table th{background:var(--dark);color:#fff;padding:.5rem .75rem;text-align:left;font-size:.8rem;}
+.final-table{width:100%;border-collapse:collapse;font-size:1.1rem;}
+.final-table th{background:var(--ink);color:#fff;padding:.55rem .75rem;text-align:left;font-size:.95rem;}
 .final-table th:not(:first-child){text-align:center;}
-.final-table td{padding:.5rem .75rem;border-bottom:1px solid var(--border);}
+.final-table td{padding:.55rem .75rem;border-bottom:1px solid var(--line);}
 .final-table td:not(:first-child){text-align:center;}
-.final-table .winner td{background:var(--gold-bg);}
-.rank-star{color:var(--gold);}
+.final-table .winner td{background:#FFF5F5;font-weight:700;}
+.rank-star{color:var(--scarlet);}
 
 /* TOAST */
-.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--dark);color:#fff;border-radius:6px;padding:.65rem 1.1rem;font-size:.88rem;z-index:1000;transform:translateY(60px);transition:transform .25s;white-space:nowrap;}
+.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--ink);color:#fff;border-radius:8px;padding:.7rem 1.2rem;font-size:1rem;z-index:1000;transform:translateY(120px);transition:transform .25s;max-width:90vw;}
 .toast.show{transform:translateY(0);}
-.toast.ok{background:var(--green);}
-.toast.err{background:var(--red);}
+.toast.ok{background:var(--ok);}
+.toast.err{background:var(--err);}
+
+/* JOIN QR (projector): big code + link so nobody copies a URL off the board */
+.joinqr-btn{position:fixed;right:14px;bottom:14px;z-index:9998;background:#D00000;color:#fff;border:0;border-radius:8px;padding:10px 16px;font:700 15px 'Source Sans 3',Arial,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.joinqr-btn:hover{background:#A30000}
+.joinqr{position:fixed;inset:0;z-index:9999;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-family:'Source Sans 3',Arial,sans-serif;cursor:pointer}
+.joinqr.on{display:flex}
+.joinqr .jq-h{font-size:clamp(24px,3.4vw,44px);font-weight:700;color:#1F1F1F}
+.joinqr svg{width:min(55vh,80vw);height:auto}
+.joinqr .jq-url{font-size:clamp(16px,2.2vw,30px);font-weight:700;color:#D00000;word-break:break-all;max-width:90vw}
+.joinqr .jq-sub{font-size:clamp(15px,1.6vw,22px);color:#5C5C5C;max-width:980px;line-height:1.45}
+.joinqr .jq-sub b{color:#1F1F1F}
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <div class="topbar-logo">THE <em>BASH</em> BRIEF</div>
-  <div class="topbar-badge">INSTRUCTOR</div>
-  <div class="topbar-phase" id="phase-status">Setup</div>
-  <div class="pdots">
-    <div class="pdot" id="dot-0"></div>
-    <div class="pdot" id="dot-1"></div>
-    <div class="pdot" id="dot-2"></div>
+  <div class="tb-course">MRKT 441 · Digital Marketing</div>
+  <div class="tb-right">
+    <div class="tb-activity">The Bash Brief</div>
+    <div class="topbar-badge">Instructor</div>
+    <div class="topbar-phase" id="phase-status">Setup</div>
+    <div class="pdots">
+      <div class="pdot" id="dot-0"></div>
+      <div class="pdot" id="dot-1"></div>
+      <div class="pdot" id="dot-2"></div>
+    </div>
   </div>
 </div>
 
@@ -142,13 +155,21 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font
       </div>
       <div class="prog-track"><div class="prog-fill" id="ctrl-prog" style="width:0%"></div></div>
       <div class="ctrl-body">
-        <div class="ctrl-desc" id="ctrl-desc">
-          Students join at: <span id="student-url">—</span><br>
-          Teams joined: <span id="teams-joined">0</span>/6
+        <div class="join-line">
+          <span>Students join at: <span id="student-url">—</span></span>
+          <span>Teams joined: <b><span id="teams-joined">0</span>/6</b></span>
+          <label class="setting" for="pitch-len">Pitch length per team:
+            <select id="pitch-len" onchange="setPitchLength(this.value)">
+              <option value="60">1:00</option>
+              <option value="90">1:30</option>
+              <option value="120">2:00</option>
+            </select>
+          </label>
         </div>
+        <div class="ctrl-desc" id="ctrl-desc"></div>
         <div class="phase-btn-row" id="phase-btns">
           <button class="phase-btn primary" onclick="startRound(0)">▶ Start Round 1 (8 min)</button>
-          <button class="phase-btn" style="margin-left:auto;border-color:#AA3333;color:var(--red);" onclick="resetGame()">↺ Reset for new class</button>
+          <button class="phase-btn reset" onclick="resetGame()">↺ Reset for new class</button>
         </div>
       </div>
     </div>
@@ -157,9 +178,9 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font
     <div class="sec-card">
       <div class="sec-head">
         <span class="sec-label">Submissions</span>
-        <div style="display:flex;gap:.5rem;align-items:center;margin-left:auto;">
-          <button onclick="toggleAnswerVisibility()" id="ans-vis-btn" style="background:var(--light);border:1px solid var(--border2);color:var(--muted);border-radius:3px;padding:.22rem .6rem;font-size:.8rem;cursor:pointer;">👁 Show answers</button>
-          <span style="font-size:.88rem;color:var(--muted);" id="sub-count">0 pending</span>
+        <div style="display:flex;gap:.75rem;align-items:center;margin-left:auto;">
+          <button onclick="toggleAnswerVisibility()" id="ans-vis-btn" class="small-btn">Show answers</button>
+          <span style="font-size:1rem;color:var(--muted);" id="sub-count">0 pending</span>
         </div>
       </div>
       <div id="submissions-list">
@@ -170,7 +191,7 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font
     <!-- Final Results -->
     <div class="sec-card" id="final-card" style="display:none;">
       <div class="sec-head"><span class="sec-label">Final Results</span></div>
-      <div style="padding:.85rem 1.1rem;">
+      <div style="padding:.85rem 1.25rem;">
         <table class="final-table" id="final-tbl">
           <thead><tr><th>Rank</th><th>Team</th><th>R1/9</th><th>R2/7</th><th>Pitch/5</th><th>Vote/5</th><th>Total/26</th></tr></thead>
           <tbody id="final-tbody"></tbody>
@@ -183,20 +204,19 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font
   <div class="right">
     <span class="sec-label">Teams &amp; Scores</span>
     <div id="teams-panel"></div>
+    <div class="panel-note">R1 and R2 fill in automatically. Type each team's pitch clarity score (0–5) in the Pitch box.</div>
 
     <div id="vote-panel" style="display:none;margin-top:1rem;">
-      <span class="sec-label" style="display:flex;align-items:center;justify-content:space-between;">
-        Live Vote — updates automatically
-      </span>
+      <span class="sec-label">Live vote · updates automatically</span>
       <div id="vote-rows"></div>
-      <div style="padding:.75rem .85rem;border-top:1px solid var(--border);">
+      <div style="padding:.75rem .85rem;border-top:1px solid var(--line);">
         <button class="phase-btn gold" style="width:100%;justify-content:center;" onclick="lockVote()">Lock votes &amp; reveal winner →</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ══════════════════════════════════════════════════════
@@ -209,6 +229,27 @@ const ROUNDS_CFG = [
   {label:'ROUND 02',title:'Strategist Builds',badge:'bg-teal', secs:720},
   {label:'ROUND 03',title:'Presenter Preps',  badge:'bg-gold', secs:300},
 ];
+const ROUND_WARN_SECS = 60;   // round timers turn amber in the last 60 s
+const PITCH_OPTIONS = [60, 90, 120];
+
+// Projected "what students are doing" text per phase (no answers revealed)
+const SETUP_DESC = '<span class="k">On team laptops now</span>One laptop per team opens the student link from Canvas and joins. Teammates can scan the QR code (Show join link) and follow on their phones, view only, picks a team number (1–6), types a group name and taps Join. Teams then assign roles: Data Analyst, Strategist, Presenter.';
+function roundDesc(idx) {
+  const d = [
+    'Teams calculate <b>engagement rate</b>, <b>non-follower views</b> and <b>follower conversion rate</b> for the 3 posts (R1A–R1C, auto-graded, 9 pts) and write a one-sentence headline (R1D, not scored). Each task submits once and shows the working.',
+    'Teams pick the post with the best non-follower reach, the stronger format (Reel vs Gallery), which post to <b>boost</b>, and a success metric (R2A–R2D, auto-graded, 7 pts).',
+    'Teams fill in a one-slide pitch: <b>Hook</b>, <b>Insight</b>, <b>Strategy</b>, <b>Gap</b>. Then each team pitches for <b>' + fmtTime(pitchSecs) + '</b>.',
+  ][idx];
+  return '<span class="k">On team laptops now</span>' + d + ' Submissions appear below as teams send them.';
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtTime(sec) {
+  const m = Math.floor(Math.max(0,sec)/60), s = Math.max(0,sec)%60;
+  return `${m}:${s.toString().padStart(2,'0')}`;
+}
 
 // ══════════════════════════════════════════════════════
 // STATE
@@ -220,6 +261,12 @@ let currentRound = -1;
 let timerSec = 0;
 let timerInt = null;
 let answersVisible = false;
+let savedScores = {};
+let pitchSecs = 60;           // default pitch length (1:00); change with the selector
+try {
+  const saved = parseInt(localStorage.getItem('bashBriefPitchSecs'), 10);
+  if (PITCH_OPTIONS.includes(saved)) pitchSecs = saved;
+} catch(e) {}
 
 // ══════════════════════════════════════════════════════
 // COMMS
@@ -294,29 +341,31 @@ async function poll() {
 function renderTeamsPanel() {
   const panel = document.getElementById('teams-panel');
   if (!panel) return;
+  // Don't rebuild while the instructor is typing a pitch score
+  const active = document.activeElement;
+  if (active && active.classList && active.classList.contains('pitch-inp') && panel.contains(active)) return;
   panel.innerHTML = '';
   teams.forEach(t => {
     const r1 = t.r1 != null ? t.r1 : '—';
     const r2 = t.r2 != null ? t.r2 : '—';
-    const pitch = t.pitch != null ? t.pitch : '—';
     const total = (t.r1||0) + (t.r2||0) + (t.pitch||0) + (t.vote||0);
     const row = document.createElement('div');
     row.className = 'team-row';
     row.innerHTML = `
       <div class="team-dot" style="background:${TEAM_COLORS[t.slot]}"></div>
-      <div class="team-name">${t.name}</div>
+      <div class="team-name" title="${esc(t.name)}">${esc(t.name)}</div>
       <div class="score-cols">
-        <div class="score-box ${t.r1!=null?'has':''}"><div style="font-size:.6rem;color:inherit;opacity:.7">R1</div>${r1}</div>
-        <div class="score-box ${t.r2!=null?'has':''}"><div style="font-size:.6rem;color:inherit;opacity:.7">R2</div>${r2}</div>
+        <div class="score-box ${t.r1!=null?'has':''}"><div style="font-size:.65rem;color:inherit;opacity:.75">R1</div>${r1}</div>
+        <div class="score-box ${t.r2!=null?'has':''}"><div style="font-size:.65rem;color:inherit;opacity:.75">R2</div>${r2}</div>
         <div style="display:flex;flex-direction:column;gap:.1rem;">
-          <div style="font-size:.6rem;color:var(--muted);text-align:center;">Pitch</div>
+          <div style="font-size:.65rem;color:var(--muted);text-align:center;">Pitch</div>
           <input class="pitch-inp" type="number" min="0" max="5" placeholder="—"
             value="${t.pitch!=null?t.pitch:''}"
             onchange="savePitch(${t.slot},this.value)"
-            title="Pitch score 0–5" />
+            title="Pitch clarity score 0–5" />
         </div>
       </div>
-      <div class="total-score">${total>0?total:''}</div>`;
+      <div class="total-score">${total>0?Math.round(total*10)/10:''}</div>`;
     panel.appendChild(row);
   });
 }
@@ -325,16 +374,15 @@ function savePitch(slot, val) {
   const score = Math.min(5, Math.max(0, parseFloat(val)||0));
   teams[slot].pitch = score;
   post({action:'setScore', slot, key:'pitch', value:score});
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   renderTeamsPanel();
 }
 
 // ══════════════════════════════════════════════════════
 // SUBMISSIONS
 // ══════════════════════════════════════════════════════
-
-
 function renderSubmissions() {
-    const pending = submissions.filter(s => s.status!=='approved'&&s.status!=='rejected');
+  const pending = submissions.filter(s => s.status!=='approved'&&s.status!=='rejected');
   const approved = submissions.filter(s => s.status==='approved');
   const subCount = document.getElementById('sub-count');
   if (subCount) subCount.textContent = `${pending.length} pending`;
@@ -357,13 +405,20 @@ function renderSubmissions() {
 
     card.innerHTML = `
       <div class="sub-card-head">
-        <span class="sub-team-tag" style="background:${TEAM_COLORS[sub.slot??0]}">${sub.team}</span>
-        <span class="sub-task-lbl">Task ${taskId.toUpperCase()}</span>
-        ${isAutoGradeable ? `<span id="ag-badge-${idx}" style="font-size:.75rem;font-weight:700;color:var(--muted);margin-left:auto;">scoring…</span>` : ''}
+        <span class="sub-team-tag" style="background:${TEAM_COLORS[sub.slot??0]||'#5C5C5C'}">${esc(sub.team)}</span>
+        <span class="sub-task-lbl">Task ${esc(taskId.toUpperCase())}</span>
+        ${isAutoGradeable ? `<span id="ag-badge-${idx}" style="font-size:.85rem;font-weight:700;color:var(--muted);margin-left:auto;">scoring…</span>` : ''}
       </div>
-      <div class="sub-answers${answersVisible?'':' hidden'}" id="sa-${idx}">${sub.answers}</div>
+      <div class="sub-answers${answersVisible?'':' hidden'}" id="sa-${idx}">${esc(sub.answers)}</div>
       <button class="expand-lnk${answersVisible?'':' hidden'}" onclick="toggleExp('sa-${idx}')">Show all ▼</button>`;
     list.appendChild(card);
+
+    // R3A pitch: show as read-only, mark approved automatically (scored by pitch clarity)
+    if (taskId === 'r3a' && !sub.autoGrade) {
+      sub.autoGrade = {score:0, max:0, feedback:'Pitch, scored by pitch clarity score in right panel'};
+      sub.status = 'approved'; sub.finalScore = 0;
+      setTimeout(() => { renderSubmissions(); }, 100);
+    }
 
     // Auto-grade silently and approve immediately
     if (isAutoGradeable && !sub.autoGrade && !sub.autoGrading) {
@@ -373,18 +428,18 @@ function renderSubmissions() {
           sub.autoGrade = result;
           // Auto-approve with calculated score
           const teamIdx = sub.slot != null ? parseInt(sub.slot) : teams.findIndex(t=>t.name===sub.team);
-          const ti = teamIdx >= 0 ? teamIdx : 0;
+          const ti = (teamIdx >= 0 && teams[teamIdx]) ? teamIdx : 0;
           sub.finalScore = result.score;
           sub.approvedTeam = ti;
           sub.status = 'approved';
           const rkey = taskId.startsWith('r1') ? 'r1' : 'r2';
-          teams[ti][rkey] = (+(teams[ti][rkey]||0)) + result.score;
+          teams[ti][rkey] = Math.round(((+(teams[ti][rkey]||0)) + result.score) * 100) / 100;
           post({action:'setScore', slot:ti, key:rkey, value:teams[ti][rkey]});
           renderTeamsPanel();
           renderSubmissions();
         } else {
           const badge = document.getElementById('ag-badge-'+idx);
-          if (badge) { badge.textContent='check answers'; badge.style.color='var(--red)'; }
+          if (badge) { badge.textContent='check answers'; badge.style.color='var(--err)'; }
         }
       });
     }
@@ -392,24 +447,26 @@ function renderSubmissions() {
 
   if (approved.length > 0) {
     const hdr = document.createElement('div');
-    hdr.style.cssText = 'font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);padding:.6rem 1.1rem .25rem;';
-    hdr.textContent = `Approved (${approved.length})`;
+    hdr.style.cssText = 'font-size:.85rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok);padding:.6rem 1.25rem .25rem;';
+    hdr.textContent = `Scored (${approved.length})`;
     list.appendChild(hdr);
     approved.forEach(sub => {
+      const isPitch = sub.taskId === 'r3a';
       const d = document.createElement('div');
-      d.style.cssText = 'padding:.4rem 1.1rem;font-size:.85rem;color:var(--muted);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;';
-      d.innerHTML = `<span>${sub.team} · ${(sub.taskId||'').toUpperCase()}</span><span style="color:var(--green);font-weight:600;">+${sub.finalScore} pts</span>`;
+      d.style.cssText = 'padding:.45rem 1.25rem;font-size:1rem;color:var(--ink);border-bottom:1px solid var(--line);';
+      d.innerHTML = `<div style="display:flex;justify-content:space-between;gap:1rem;"><span>${esc(sub.team)} · ${esc((sub.taskId||'').toUpperCase())}${isPitch?' (pitch deck)':''}</span><span style="color:var(--ok);font-weight:700;">${isPitch?'scored at pitch':'+'+sub.finalScore+' pts'}</span></div>` +
+        (isPitch && answersVisible ? `<div style="font-size:.95rem;color:var(--muted);margin-top:.2rem;">${esc(sub.answers)}</div>` : '');
       list.appendChild(d);
     });
   }
-
 }
 
 function toggleAnswerVisibility() {
   answersVisible = !answersVisible;
   const btn = document.getElementById('ans-vis-btn');
-  if (btn) btn.textContent = answersVisible ? '🙈 Hide answers' : '👁 Show answers';
+  if (btn) btn.textContent = answersVisible ? 'Hide answers' : 'Show answers';
   document.querySelectorAll('.sub-answers,.expand-lnk').forEach(el => el.classList.toggle('hidden',!answersVisible));
+  renderSubmissions();
 }
 
 function toggleExp(id) {
@@ -422,7 +479,6 @@ function toggleExp(id) {
 function autoApprove(idx, score) {
   const sub = submissions[idx];
   if (!sub) return;
-  // Find team by slot
   const teamIdx = sub.slot != null ? parseInt(sub.slot) : teams.findIndex(t => t.name === sub.team);
   const ti = teamIdx >= 0 ? teamIdx : 0;
   sub.finalScore = score; sub.approvedTeam = ti; sub.status = 'approved';
@@ -457,16 +513,7 @@ async function startRound(idx) {
     document.getElementById('dot-'+i).className = 'pdot'+(i<idx?' done':i===idx?' active':'');
   });
 
-  clearInterval(timerInt);
-  timerSec = cfg.secs;
-  renderCtrlTimer(cfg.secs);
-  document.getElementById('ctrl-prog').style.width = '0%';
-  timerInt = setInterval(() => {
-    timerSec--;
-    renderCtrlTimer(cfg.secs);
-    document.getElementById('ctrl-prog').style.width = ((cfg.secs-timerSec)/cfg.secs*100)+'%';
-    if (timerSec<=0) clearInterval(timerInt);
-  }, 1000);
+  runTimer(cfg.secs, ROUND_WARN_SECS);
 
   const btns = document.getElementById('phase-btns');
   btns.innerHTML = '';
@@ -478,21 +525,60 @@ async function startRound(idx) {
     btns.appendChild(nb);
   }
   const pitchBtn = document.createElement('button');
-  pitchBtn.className = 'phase-btn gold';
-  pitchBtn.textContent = '🎤 Go to Pitches';
+  pitchBtn.className = idx < 2 ? 'phase-btn' : 'phase-btn gold';
+  pitchBtn.textContent = 'Go to Pitches →';
   pitchBtn.onclick = startPitch;
   btns.appendChild(pitchBtn);
 
-  document.getElementById('ctrl-desc').innerHTML = 'Round in progress. Submissions appear below as teams submit.';
+  document.getElementById('ctrl-desc').innerHTML = roundDesc(idx);
 }
+
+// One countdown for every phase. warnAt = seconds left when the timer turns amber.
+function runTimer(total, warnAt) {
+  clearInterval(timerInt);
+  timerSec = total;
+  const tick = () => {
+    const el = document.getElementById('ctrl-timer');
+    if (el) { el.textContent = fmtTime(timerSec); el.className = 'ctrl-timer'+(timerSec<=warnAt?' warn':''); }
+    document.getElementById('ctrl-prog').style.width = ((total-timerSec)/total*100)+'%';
+  };
+  tick();
+  timerInt = setInterval(() => {
+    timerSec--;
+    tick();
+    if (timerSec<=0) clearInterval(timerInt);
+  }, 1000);
+}
+
+function pitchWarnSecs() { return pitchSecs <= 60 ? 15 : 30; }
 
 function renderCtrlTimer(total) {
   const el = document.getElementById('ctrl-timer');
   if (!el) return;
-  const m = Math.floor(Math.max(0,timerSec)/60);
-  const s = Math.max(0,timerSec)%60;
-  el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
-  el.className = 'ctrl-timer'+(timerSec<=30&&timerSec>0?' urgent':'');
+  el.textContent = fmtTime(timerSec);
+  el.className = 'ctrl-timer'+(timerSec<=ROUND_WARN_SECS?' warn':'');
+}
+
+function setPitchLength(val) {
+  const v = parseInt(val, 10);
+  if (!PITCH_OPTIONS.includes(v)) return;
+  pitchSecs = v;
+  try { localStorage.setItem('bashBriefPitchSecs', String(v)); } catch(e) {}
+  if (currentPhase === 'pitch') {
+    renderPitchControls();
+    toast(`Pitch length set to ${fmtTime(v)}. Applies from the next restart.`, 'ok');
+  } else if (currentPhase === 'round2') {
+    document.getElementById('ctrl-desc').innerHTML = roundDesc(2);
+  }
+}
+
+function renderPitchControls() {
+  document.getElementById('ctrl-title').textContent = `Pitch Time · ${fmtTime(pitchSecs)} per team`;
+  const btns=document.getElementById('phase-btns');
+  btns.innerHTML=`
+    <button class="phase-btn primary" onclick="resetPitchTimer()">↺ Next team: restart ${fmtTime(pitchSecs)}</button>
+    <button class="phase-btn" onclick="startVote()">Start Vote →</button>`;
+  document.getElementById('ctrl-desc').innerHTML=`<span class="k">On team laptops now</span>Each team's Presenter pitches for <b>${fmtTime(pitchSecs)}</b>: Hook, Insight, Strategy, Gap. Others take notes for the vote. Click <b>Next team</b> at each changeover, and enter pitch clarity (0–5) in the right panel.`;
 }
 
 async function startPitch() {
@@ -500,34 +586,14 @@ async function startPitch() {
   await post({action:'setPhase',phase:'pitch'});
   document.getElementById('ctrl-badge').textContent='PITCHES';
   document.getElementById('ctrl-badge').className='ctrl-badge bg-red';
-  document.getElementById('ctrl-title').textContent='Pitch Time — 2 min per team';
   document.getElementById('phase-status').textContent='Pitch Time';
-  timerSec=120;
-  timerInt = setInterval(()=>{
-    timerSec--;
-    const m=Math.floor(Math.max(0,timerSec)/60), s=Math.max(0,timerSec)%60;
-    const el=document.getElementById('ctrl-timer');
-    if(el){el.textContent=`${m}:${s.toString().padStart(2,'0')}`;el.className='ctrl-timer'+(timerSec<=20&&timerSec>0?' urgent':'');}
-    document.getElementById('ctrl-prog').style.width=((120-timerSec)/120*100)+'%';
-    if(timerSec<=0)clearInterval(timerInt);
-  },1000);
-  const btns=document.getElementById('phase-btns');
-  btns.innerHTML=`
-    <button class="phase-btn" onclick="resetPitchTimer()">↺ Reset 2:00</button>
-    <button class="phase-btn gold" onclick="startVote()">→ Start Vote</button>`;
-  document.getElementById('ctrl-desc').innerHTML='Click ↺ Reset 2:00 between each team. Enter pitch scores (0–5) in the right panel.';
+  [0,1,2].forEach(i=>document.getElementById('dot-'+i).className='pdot done');
+  renderPitchControls();
+  runTimer(pitchSecs, pitchWarnSecs());
 }
 
 function resetPitchTimer() {
-  clearInterval(timerInt); timerSec=120;
-  timerInt = setInterval(()=>{
-    timerSec--;
-    const m=Math.floor(Math.max(0,timerSec)/60), s=Math.max(0,timerSec)%60;
-    const el=document.getElementById('ctrl-timer');
-    if(el){el.textContent=`${m}:${s.toString().padStart(2,'0')}`;el.className='ctrl-timer'+(timerSec<=20&&timerSec>0?' urgent':'');}
-    document.getElementById('ctrl-prog').style.width=((120-timerSec)/120*100)+'%';
-    if(timerSec<=0)clearInterval(timerInt);
-  },1000);
+  runTimer(pitchSecs, pitchWarnSecs());
 }
 
 async function startVote() {
@@ -536,9 +602,11 @@ async function startVote() {
   document.getElementById('ctrl-badge').textContent='VOTE';
   document.getElementById('ctrl-title').textContent='Class Vote';
   document.getElementById('ctrl-timer').textContent='—';
+  document.getElementById('ctrl-timer').className='ctrl-timer';
+  document.getElementById('ctrl-prog').style.width='0%';
   document.getElementById('phase-status').textContent='Class Vote';
   document.getElementById('vote-panel').style.display='block';
-  document.getElementById('ctrl-desc').innerHTML='Students are voting on their phones. Watch the live tally. Click "Lock votes" when all votes are in.';
+  document.getElementById('ctrl-desc').innerHTML='<span class="k">On team laptops now</span>Each team taps one other team (not their own). One vote per team, final once clicked. Watch the live tally on the right and click <b>Lock votes</b> when all votes are in.';
   document.getElementById('phase-btns').innerHTML='';
   renderVoteRows();
 }
@@ -555,6 +623,7 @@ function lockVote() {
   document.getElementById('ctrl-desc').innerHTML='Activity complete. Use the debrief questions to bridge into the platform slides.';
   document.getElementById('phase-btns').innerHTML='';
   document.getElementById('ctrl-timer').textContent='—';
+  document.getElementById('ctrl-timer').className='ctrl-timer';
   toast('Votes locked! Results calculated.','ok');
 }
 
@@ -576,26 +645,24 @@ function renderVoteRows() {
     row.innerHTML = `
       <div class="vote-row-top">
         <div class="team-dot" style="background:${TEAM_COLORS[t.slot]}"></div>
-        <div style="flex:1;font-size:.88rem;font-weight:600;">${t.name}</div>
+        <div style="flex:1;font-size:1rem;font-weight:700;">${esc(t.name)}</div>
         <div class="vote-count">${t.voteCount}</div>
-        <div class="vote-pts">${pts}pts</div>
+        <div class="vote-pts">${pts} pts</div>
       </div>
       <div class="vbar-wrap"><div class="vbar" style="width:${barW}%"></div></div>`;
     rows.appendChild(row);
   });
-  if (totalVotes>0) {
-    const note = document.createElement('div');
-    note.style.cssText='padding:.45rem .85rem;font-size:.78rem;color:var(--muted);text-align:center;';
-    note.textContent=`${totalVotes} vote${totalVotes!==1?'s':''} received`;
-    rows.appendChild(note);
-  }
+  const note = document.createElement('div');
+  note.style.cssText='padding:.45rem .85rem;font-size:.9rem;color:var(--muted);text-align:center;';
+  note.textContent = totalVotes>0 ? `${totalVotes} vote${totalVotes!==1?'s':''} received` : 'No votes yet.';
+  rows.appendChild(note);
 }
 
 // ══════════════════════════════════════════════════════
 // FINAL RESULTS
 // ══════════════════════════════════════════════════════
 function renderFinalResults() {
-  const sorted = [...teams].map(t=>({...t,total:(t.r1||0)+(t.r2||0)+(t.pitch||0)+(t.vote||0)}))
+  const sorted = [...teams].map(t=>({...t,total:Math.round(((t.r1||0)+(t.r2||0)+(t.pitch||0)+(t.vote||0))*10)/10}))
     .sort((a,b)=>b.total-a.total);
   const tbody = document.getElementById('final-tbody');
   if (!tbody) return;
@@ -603,7 +670,7 @@ function renderFinalResults() {
   sorted.forEach((t,i)=>{
     const tr = document.createElement('tr');
     if (i===0) tr.className='winner';
-    tr.innerHTML=`<td>${i===0?'<span class="rank-star">★</span>':i+1}</td><td>${t.name}</td><td>${t.r1||0}</td><td>${t.r2||0}</td><td>${t.pitch||0}</td><td>${t.vote||0}</td><td><strong>${t.total}</strong></td>`;
+    tr.innerHTML=`<td>${i===0?'<span class="rank-star">★</span>':i+1}</td><td>${esc(t.name)}</td><td>${t.r1||0}</td><td>${t.r2||0}</td><td>${t.pitch||0}</td><td>${t.vote||0}</td><td><strong>${t.total}</strong></td>`;
     tbody.appendChild(tr);
   });
 }
@@ -622,17 +689,19 @@ async function resetGame() {
   document.getElementById('ctrl-badge').className='ctrl-badge bg-red';
   document.getElementById('ctrl-title').textContent='The Bash Brief';
   document.getElementById('ctrl-timer').textContent='—';
+  document.getElementById('ctrl-timer').className='ctrl-timer';
   document.getElementById('ctrl-prog').style.width='0%';
   document.getElementById('phase-status').textContent='Setup';
   const tjEl=document.getElementById('teams-joined'); if(tjEl) tjEl.textContent='0';
   document.getElementById('vote-panel').style.display='none';
   document.getElementById('final-card').style.display='none';
+  document.getElementById('ctrl-desc').innerHTML = SETUP_DESC;
   document.getElementById('phase-btns').innerHTML=`
     <button class="phase-btn primary" onclick="startRound(0)">▶ Start Round 1 (8 min)</button>
-    <button class="phase-btn" style="margin-left:auto;border-color:#AA3333;color:var(--red);" onclick="resetGame()">↺ Reset for new class</button>`;
+    <button class="phase-btn reset" onclick="resetGame()">↺ Reset for new class</button>`;
   [0,1,2].forEach(i=>document.getElementById('dot-'+i).className='pdot');
   renderTeamsPanel(); renderSubmissions();
-  toast('Reset complete — ready for new class','ok');
+  toast('Reset complete. Ready for a new class.','ok');
 }
 
 // ══════════════════════════════════════════════════════
@@ -652,10 +721,23 @@ window.addEventListener('DOMContentLoaded',()=>{
   const base = window.location.origin+window.location.pathname.replace('instructor','student');
   const suEl = document.getElementById('student-url');
   if (suEl) suEl.textContent = base;
+  const pl = document.getElementById('pitch-len');
+  if (pl) pl.value = String(pitchSecs);
+  document.getElementById('ctrl-desc').innerHTML = SETUP_DESC;
   renderTeamsPanel();
   poll();
   setInterval(poll, 3000);
 });
 </script>
+
+<!-- JOIN QR (projector) -->
+<button class="joinqr-btn" type="button" onclick="document.getElementById('joinqr').classList.add('on')">Show join link</button>
+<div class="joinqr" id="joinqr" onclick="this.classList.remove('on')" title="Click anywhere to close">
+  <div class="jq-h">Join today's activity</div>
+  <svg viewBox="0 0 45 45" class="segno"><path class="qrline" stroke="#1f1f1f" d="M2 2.5h7m2 0h2m1 0h1m3 0h1m1 0h3m2 0h3m2 0h5m1 0h7m-41 1h1m5 0h1m2 0h1m1 0h3m4 0h1m3 0h1m3 0h4m2 0h1m1 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h3m3 0h1m3 0h1m1 0h3m1 0h3m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h3m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m2 0h3m1 0h1m1 0h1m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m1 0h1m1 0h2m3 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m3 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-33 1h1m4 0h2m1 0h1m1 0h1m2 0h2m8 0h1m-32 1h1m1 0h5m4 0h2m4 0h2m3 0h6m1 0h1m4 0h5m-39 1h1m1 0h4m1 0h4m2 0h3m2 0h3m2 0h1m1 0h1m2 0h5m1 0h3m1 0h1m1 0h1m-41 1h4m1 0h2m3 0h5m3 0h1m1 0h3m1 0h5m1 0h1m1 0h1m2 0h2m-36 1h1m1 0h3m2 0h1m1 0h4m4 0h1m1 0h4m2 0h1m4 0h3m1 0h1m1 0h1m-38 1h1m1 0h1m3 0h1m2 0h1m3 0h1m2 0h2m4 0h2m1 0h3m1 0h1m1 0h1m5 0h2m1 0h1m-41 1h2m1 0h1m3 0h5m1 0h1m1 0h2m1 0h1m1 0h1m3 0h2m2 0h1m1 0h3m1 0h7m-41 1h1m5 0h3m2 0h3m3 0h1m1 0h1m1 0h2m3 0h2m1 0h2m1 0h2m1 0h1m1 0h2m-34 1h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h5m1 0h1m1 0h3m3 0h1m1 0h1m1 0h2m1 0h1m-39 1h2m1 0h1m1 0h3m2 0h1m2 0h4m1 0h2m1 0h1m1 0h4m1 0h1m3 0h1m1 0h1m2 0h1m-39 1h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m2 0h8m1 0h1m4 0h3m1 0h4m1 0h2m-40 1h3m2 0h3m3 0h1m1 0h1m2 0h1m2 0h2m4 0h2m4 0h3m1 0h1m1 0h2m-38 1h2m1 0h1m1 0h2m1 0h1m1 0h1m4 0h2m2 0h2m1 0h1m2 0h2m1 0h2m1 0h1m2 0h2m2 0h1m-41 1h1m2 0h1m2 0h2m3 0h2m1 0h1m1 0h1m4 0h1m1 0h2m3 0h3m1 0h2m1 0h1m2 0h1m1 0h1m-40 1h2m1 0h2m2 0h2m1 0h2m1 0h2m1 0h4m1 0h2m4 0h9m2 0h2m-41 1h1m1 0h5m5 0h1m1 0h4m2 0h2m5 0h3m3 0h1m1 0h1m1 0h2m-39 1h2m2 0h1m2 0h2m1 0h4m1 0h2m1 0h1m2 0h2m1 0h1m1 0h3m1 0h2m2 0h1m1 0h1m3 0h1m-35 1h2m1 0h1m2 0h2m2 0h2m1 0h2m1 0h1m1 0h3m1 0h2m3 0h1m4 0h1m1 0h1m-41 1h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h8m3 0h1m2 0h1m1 0h5m1 0h2m-39 1h2m1 0h2m1 0h2m11 0h2m2 0h1m1 0h2m3 0h1m-33 1h1m1 0h1m1 0h2m2 0h1m1 0h3m3 0h1m1 0h1m2 0h2m3 0h3m2 0h2m3 0h2m1 0h2m-41 1h3m1 0h4m1 0h2m3 0h4m1 0h2m1 0h1m1 0h6m1 0h1m3 0h1m1 0h3m-40 1h1m4 0h1m3 0h5m1 0h1m1 0h2m2 0h1m6 0h9m3 0h1m-41 1h1m1 0h1m3 0h1m3 0h2m2 0h1m2 0h1m2 0h2m1 0h2m1 0h2m2 0h1m2 0h4m1 0h1m-39 1h1m1 0h1m1 0h1m4 0h2m4 0h1m5 0h1m1 0h1m2 0h2m4 0h3m1 0h2m-38 1h1m2 0h4m2 0h1m1 0h2m3 0h2m4 0h5m2 0h1m2 0h5m1 0h2m-32 1h7m4 0h2m2 0h1m4 0h5m3 0h5m-41 1h7m5 0h2m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m1 0h2m1 0h1m1 0h3m-39 1h1m5 0h1m1 0h1m2 0h2m2 0h1m4 0h1m6 0h1m2 0h3m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h1m2 0h9m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m4 0h1m1 0h3m1 0h1m6 0h4m1 0h1m1 0h2m-39 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2m3 0h2m1 0h1m1 0h7m-38 1h1m5 0h1m3 0h5m1 0h3m1 0h2m2 0h1m3 0h1m3 0h1m1 0h1m1 0h2m1 0h1m-40 1h7m1 0h1m3 0h1m1 0h2m6 0h6m1 0h1m1 0h1m3 0h4"/></svg>
+  <div class="jq-url">anweshade.github.io/<wbr>bash-brief-socialmediaplatforms/<wbr>social-media-platforms-student.html</div>
+  <div class="jq-sub"><b>One laptop per team:</b> open the link from Canvas (Modules, today's class) and claim your team. That laptop types, submits and votes.<br><b>Teammates on phones:</b> scan the code and tap <b>Follow</b> your team. Phones are view only.<br>Click anywhere to close.</div>
+</div>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('joinqr').classList.remove('on');});</script>
 </body>
 </html>

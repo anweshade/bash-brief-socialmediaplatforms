@@ -2,202 +2,265 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Bash Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --red:#CC0000;--red-dk:#990000;
-  --gold:#C87D00;--gold-bg:#FEF8EC;--gold-bd:#F0B429;
-  --dark:#1A1A2E;--green:#166534;--teal:#0F5264;
-  --bg:#F5F4F1;--surface:#FFFFFF;
-  --border:#E2E0DA;--border2:#CCC9C0;
-  --text:#1A1A2E;--muted:#6B6B80;--light:#F0EEE9;
+  --scarlet:#D00000;--scarlet-dark:#A10000;
+  --cream:#FEFDFA;--panel:#F6F2E9;
+  --ink:#1F1F1F;--muted:#5C5C5C;--line:#DDD6C8;
+  --ok:#2E7D32;--warn:#B26A00;--info:#1F5F99;
+  --err:#B00020;
 }
-body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font-size:16px;min-height:100vh;}
+body{font-family:'Source Sans 3',Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:16px;line-height:1.45;min-height:100vh;}
+b,strong{font-weight:700;}
+code{font-family:inherit;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 .3rem;}
 
 /* SCREENS */
 .screen{display:none;}
 .screen.active{display:block;}
-#screen-claim.active{display:flex;min-height:100vh;background:var(--bg);align-items:center;justify-content:center;padding:2rem 1rem;}
-#screen-winner.active{display:flex;min-height:100vh;background:var(--bg);flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;gap:.75rem;}
 
-/* TOPBAR */
-.topbar{background:var(--dark);display:flex;align-items:center;gap:.75rem;padding:0 1rem;height:50px;position:sticky;top:0;z-index:100;}
-.topbar-logo{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;color:#fff;letter-spacing:.04em;}
-.topbar-logo em{color:var(--red);font-style:normal;}
-.team-tag{background:var(--red);color:#fff;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:3px;letter-spacing:.05em;margin-left:auto;}
+/* TOP BAR (standard MRKT 441 look) */
+.topbar{background:var(--scarlet);color:#fff;display:flex;align-items:center;gap:.75rem;padding:.5rem 1rem;min-height:58px;position:sticky;top:0;z-index:100;}
+.tb-left{display:flex;flex-direction:column;line-height:1.2;min-width:0;}
+.tb-course{font-weight:700;font-size:1rem;letter-spacing:.01em;}
+.tb-activity{font-size:.85rem;opacity:.92;}
+.tb-chip{font-size:.8rem;opacity:.92;white-space:nowrap;}
+.team-tag{margin-left:auto;background:#fff;color:var(--scarlet);font-size:.82rem;font-weight:700;padding:.25rem .65rem;border-radius:999px;max-width:45vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 
 /* PROGRESS */
-.prog-track{height:3px;background:#E8E6E1;}
-.prog-fill{height:100%;background:var(--red);transition:width 1s linear;}
+.prog-track{height:4px;background:var(--line);}
+.prog-fill{height:100%;background:var(--scarlet);transition:width 1s linear;}
 
 /* ROUND HEADER */
-.round-header{background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.75rem;padding:.9rem 1rem;}
-.round-badge{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:3px;color:#fff;flex-shrink:0;}
-.bg-green{background:var(--green);}.bg-teal{background:var(--teal);}.bg-gold{background:var(--gold);}
-.round-title{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;}
-.round-timer{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;}
-.round-timer.urgent{color:var(--red);animation:pulse .8s infinite;}
-@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.round-header{background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.65rem;padding:.75rem 1rem;position:sticky;top:58px;z-index:90;}
+.round-badge{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.2rem .55rem;border-radius:4px;color:#fff;background:var(--scarlet);flex-shrink:0;}
+.bg-green,.bg-teal,.bg-gold{background:var(--scarlet);}
+.round-title{font-size:1.2rem;font-weight:700;line-height:1.15;}
+.round-timer{margin-left:auto;font-size:2.1rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;}
+.round-timer.warn{color:var(--warn);}
 
 /* PAGE BODY */
-.page-body{padding:1rem;display:flex;flex-direction:column;gap:.85rem;max-width:680px;margin:0 auto;}
+.page-body{padding:1rem;display:flex;flex-direction:column;gap:.9rem;max-width:680px;margin:0 auto;}
+
+/* GENERIC CARD */
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem 1.1rem;}
+.card h2{font-size:1.15rem;font-weight:700;margin-bottom:.4rem;}
+.card p{font-size:.95rem;color:var(--ink);margin-bottom:.6rem;}
+.muted{color:var(--muted);}
+.small{font-size:.85rem;}
+
+/* NOW / TIME / SUBMIT CARD */
+.now-card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--scarlet);border-radius:10px;padding:.85rem 1rem;}
+.now-title{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--scarlet);margin-bottom:.45rem;}
+.now-row{display:grid;grid-template-columns:72px 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line);font-size:.95rem;}
+.now-row:first-of-type{border-top:none;}
+.now-k{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:.12rem;}
+
+/* TIP / EXAMPLE BOXES */
+.tip,.example{background:var(--panel);border-radius:0 8px 8px 0;padding:.6rem .8rem;font-size:.9rem;line-height:1.5;}
+.tip{border-left:4px solid var(--info);}
+.example{border-left:4px solid var(--ok);}
+.box-label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.15rem;}
+.tip .box-label{color:var(--info);}
+.example .box-label{color:var(--ok);}
 
 /* CLAIM SCREEN */
-.claim-inner{display:flex;flex-direction:column;align-items:center;width:100%;max-width:420px;}
-.claim-logo{font-family:'Barlow Condensed',sans-serif;font-size:clamp(3rem,12vw,5.5rem);font-weight:900;line-height:.88;color:var(--dark);text-align:center;margin-bottom:1.5rem;}
-.claim-logo em{color:var(--red);font-style:normal;display:block;}
-.claim-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.4rem;width:100%;}
-.claim-card h2{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;}
-.claim-card p{font-size:.85rem;color:var(--muted);margin-bottom:1rem;line-height:1.5;}
-.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem;}
-.team-btn{border:2px solid var(--border);background:var(--surface);border-radius:8px;padding:.75rem .5rem;cursor:pointer;text-align:center;transition:all .15s;font-family:'Barlow',sans-serif;}
-.team-btn:hover{border-color:var(--gold-bd);background:var(--gold-bg);}
-.team-btn.selected{border-color:var(--gold-bd);background:var(--gold-bg);}
-.team-btn .tb-num{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;display:block;}
-.team-btn .tb-name{font-size:.75rem;color:var(--muted);display:block;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.team-btn.taken{opacity:.45;cursor:not-allowed;background:var(--light);}
-.name-row{display:flex;gap:.5rem;margin-bottom:.85rem;}
-.name-inp{flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.95rem;padding:.48rem .7rem;outline:none;transition:border-color .2s;}
-.name-inp:focus{border-color:var(--gold-bd);background:#fff;}
-.join-btn{background:var(--red);color:#fff;border:none;border-radius:5px;padding:.48rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:background .15s;white-space:nowrap;}
-.join-btn:hover{background:var(--red-dk);}
+.claim-logo{font-size:clamp(2.6rem,11vw,4rem);font-weight:700;line-height:.95;color:var(--ink);text-align:center;margin:.5rem 0 .25rem;}
+.claim-logo span{color:var(--scarlet);}
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin:.75rem 0 1rem;}
+.team-btn{border:2px solid var(--line);background:#fff;border-radius:10px;padding:.75rem .5rem;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink);}
+.team-btn:hover{border-color:var(--scarlet);}
+.team-btn.selected{border-color:var(--scarlet);background:#FFF5F5;}
+.team-btn .tb-num{font-size:1.15rem;font-weight:700;display:block;}
+.team-btn .tb-name{font-size:.8rem;color:var(--muted);display:block;margin-top:.15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.team-btn.taken{opacity:.5;cursor:not-allowed;background:var(--panel);}
+/* view-only phones following a team */
+.team-btn.follow-ok{border-color:var(--info,#1F5F99);}
+.team-btn.follow-wait{opacity:.5;background:var(--panel);}
+body.view-only .sub-btn,body.view-only .vote-btn{display:none!important;}
+.vo-bar{display:none;position:sticky;top:0;z-index:60;background:#1F5F99;color:#fff;text-align:center;font-weight:700;font-size:.9rem;padding:.45rem .75rem;}
+body.view-only .vo-bar{display:block;}
+.field-label{display:block;font-size:.85rem;font-weight:700;margin-bottom:.3rem;}
+.name-row{display:flex;gap:.5rem;margin-bottom:.5rem;}
+.name-inp{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-family:inherit;font-size:16px;padding:.6rem .7rem;outline:none;}
+.name-inp:focus{border-color:var(--info);box-shadow:0 0 0 2px rgba(31,95,153,.15);}
+
+/* BUTTONS */
+.btn-primary,.join-btn,.sub-btn{background:var(--scarlet);color:#fff;border:2px solid var(--scarlet);border-radius:8px;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;}
+.btn-primary:hover,.join-btn:hover,.sub-btn:hover{background:var(--scarlet-dark);border-color:var(--scarlet-dark);}
+.btn-secondary{background:#fff;color:var(--scarlet);border:2px solid var(--scarlet);border-radius:8px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;padding:.45rem .9rem;}
+.join-btn{padding:.6rem 1.1rem;white-space:nowrap;}
+.join-btn:disabled,.sub-btn:disabled{background:var(--muted);border-color:var(--muted);cursor:not-allowed;}
+.sub-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:.75rem 1rem;margin-top:.75rem;}
+.sub-btn.confirm{background:var(--warn);border-color:var(--warn);}
 
 /* SCENARIO CARD */
-.scenario-card{background:var(--dark);border-radius:10px;padding:1.2rem 1.3rem;color:#fff;}
-.scenario-label{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:.5rem;}
-.scenario-title{font-family:'Barlow Condensed',sans-serif;font-size:1.5rem;font-weight:700;line-height:1.1;margin-bottom:.6rem;}
-.scenario-body{font-size:.9rem;line-height:1.65;color:rgba(255,255,255,.85);}
-.scenario-body strong{color:var(--gold-bd);}
+.scenario-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--scarlet);border-radius:10px;padding:1rem 1.1rem;}
+.scenario-label{font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--scarlet);margin-bottom:.3rem;}
+.scenario-title{font-size:1.25rem;font-weight:700;line-height:1.2;margin-bottom:.45rem;}
+.scenario-body{font-size:.95rem;line-height:1.55;}
 
 /* DATA PANEL */
-.data-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-.dp-head{display:flex;align-items:center;justify-content:space-between;padding:.6rem .9rem;background:var(--dark);cursor:pointer;user-select:none;}
-.dp-head span{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;font-weight:700;color:#fff;letter-spacing:.1em;text-transform:uppercase;}
-.dp-chev{color:#8888AA;font-size:.85rem;transition:transform .2s;}
-.dp-chev.open{transform:rotate(180deg);}
-.dp-body{padding:.75rem;}
-.dtable{width:100%;border-collapse:collapse;font-size:.8rem;}
-.dtable th{background:var(--dark);color:#fff;padding:.4rem .5rem;text-align:center;font-weight:600;font-size:.72rem;}
+.data-panel{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.dp-head{display:flex;align-items:center;justify-content:space-between;padding:.65rem .9rem;background:var(--panel);border-bottom:1px solid var(--line);cursor:pointer;user-select:none;}
+.dp-head span{font-size:.85rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;}
+.dp-chev{color:var(--muted);font-size:.85rem;}
+.dp-body{padding:.75rem;overflow-x:auto;}
+.dtable{width:100%;border-collapse:collapse;font-size:.88rem;}
+.dtable th{background:var(--ink);color:#fff;padding:.45rem .45rem;text-align:center;font-weight:600;font-size:.8rem;line-height:1.25;}
 .dtable th:first-child{text-align:left;}
-.dtable td{padding:.37rem .5rem;border-bottom:1px solid var(--border);text-align:center;}
-.dtable td:first-child{text-align:left;color:var(--muted);font-weight:600;font-size:.75rem;}
-.dtable tr:nth-child(even) td{background:var(--light);}
-.dtable .hi{background:#FEF9EC;color:#92600A;font-weight:700;}
-.dtable .tot td{background:var(--dark);color:#fff;font-weight:700;border:none;}
-.formula-strip{margin-top:.6rem;background:var(--gold-bg);border-left:3px solid var(--gold-bd);border-radius:0 4px 4px 0;padding:.5rem .7rem;font-size:.78rem;color:#92600A;display:flex;flex-direction:column;gap:.22rem;}
-.formula-strip strong{font-weight:700;margin-right:.3rem;}
+.dtable td{padding:.42rem .45rem;border-bottom:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums;}
+.dtable td:first-child{text-align:left;color:var(--ink);font-weight:600;font-size:.82rem;}
+.dtable tr:nth-child(even) td{background:#FBF9F4;}
+.dtable .hi{font-weight:700;}
+.dtable .tot td{background:var(--panel);font-weight:700;border-top:2px solid var(--ink);}
+.dtable .nf td{background:#EEF3F9;}
+.dtable .nf td:first-child{color:var(--info);}
+.formula-strip{margin-top:.65rem;background:var(--panel);border-left:4px solid var(--info);border-radius:0 8px 8px 0;padding:.55rem .75rem;font-size:.85rem;display:flex;flex-direction:column;gap:.25rem;}
 
 /* TASK CARDS */
-.task-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-.task-head{display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .9rem;background:var(--light);border-bottom:1px solid var(--border);}
-.pts-badge{font-size:.7rem;font-weight:700;background:var(--red);color:#fff;padding:.15rem .4rem;border-radius:3px;letter-spacing:.04em;flex-shrink:0;margin-top:.1rem;}
-.task-director{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red);margin-bottom:.2rem;}
-.task-q{font-size:.95rem;font-weight:600;line-height:1.4;}
-.task-body{padding:.8rem .9rem;}
-.context-box{background:var(--gold-bg);border-left:3px solid var(--gold-bd);border-radius:0 4px 4px 0;padding:.5rem .7rem;font-size:.82rem;color:#92600A;margin-bottom:.65rem;line-height:1.55;}
-.fml{background:var(--light);border:1px solid var(--border);border-radius:4px;padding:.35rem .6rem;font-size:.8rem;color:var(--muted);margin-bottom:.6rem;}
-.fml strong{color:var(--gold);margin-right:.3rem;}
-.ans-area{display:flex;flex-direction:column;gap:.4rem;}
-.ans-row{display:flex;gap:.5rem;align-items:flex-start;}
-.ans-label{font-size:.78rem;color:var(--muted);min-width:100px;padding-top:.5rem;font-weight:500;flex-shrink:0;}
-.ans-input{flex:1;background:var(--bg);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.9rem;padding:.44rem .6rem;outline:none;transition:border-color .2s;}
-.ans-input:focus{border-color:var(--gold-bd);background:#fff;}
-textarea.ans-input{resize:vertical;min-height:60px;}
-.sub-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;background:var(--red);color:#fff;border:none;border-radius:5px;padding:.65rem 1rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:.04em;cursor:pointer;transition:background .15s;margin-top:.65rem;}
-.sub-btn:hover{background:var(--red-dk);}
-.sub-btn:disabled{background:var(--muted);cursor:not-allowed;}
-.sub-status{font-size:.8rem;margin-top:.5rem;display:flex;align-items:center;gap:.4rem;color:var(--muted);}
-.sub-dot{width:7px;height:7px;border-radius:50%;background:var(--gold-bd);animation:blink 1.2s infinite;flex-shrink:0;}
-@keyframes blink{0%,100%{opacity:1;}50%{opacity:.15;}}
+.task-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.task-head{display:flex;align-items:flex-start;gap:.65rem;padding:.8rem .95rem;background:var(--panel);border-bottom:1px solid var(--line);}
+.task-code{font-size:.75rem;font-weight:700;letter-spacing:.06em;color:var(--scarlet);text-transform:uppercase;margin-bottom:.1rem;}
+.pts-badge{font-size:.75rem;font-weight:700;background:#fff;color:var(--scarlet);border:1px solid var(--scarlet);padding:.12rem .45rem;border-radius:999px;flex-shrink:0;margin-top:.1rem;white-space:nowrap;}
+.pts-badge.zero{color:var(--muted);border-color:var(--line);}
+.task-director{font-size:.85rem;font-style:italic;color:var(--muted);margin-bottom:.25rem;}
+.task-q{font-size:1.02rem;font-weight:700;line-height:1.35;}
+.task-body{padding:.85rem .95rem;display:flex;flex-direction:column;gap:.65rem;}
+.context-box{font-size:.92rem;line-height:1.5;color:var(--ink);}
+.fml{background:#fff;border:1px solid var(--line);border-radius:8px;padding:.55rem .75rem;font-size:.9rem;line-height:1.55;}
+.fml div+div{margin-top:.15rem;}
+.fml b{color:var(--ink);}
+.ans-area{display:flex;flex-direction:column;gap:.55rem;}
+.ans-row{display:flex;gap:.6rem;align-items:center;}
+.ans-label{font-size:.9rem;font-weight:600;min-width:150px;flex-shrink:0;}
+.ans-ctl{flex:1;display:flex;align-items:center;gap:.4rem;min-width:0;}
+.ans-input{flex:1;min-width:0;width:100%;background:#fff;border:1px solid #C9C0AE;border-radius:8px;color:var(--ink);font-family:inherit;font-size:16px;padding:.55rem .65rem;outline:none;}
+.ans-input:focus{border-color:var(--info);box-shadow:0 0 0 2px rgba(31,95,153,.15);}
+.ans-input.missing{border-color:var(--err);background:#FFF7F8;}
+textarea.ans-input{resize:vertical;min-height:84px;line-height:1.4;}
+.ans-unit{font-size:.9rem;font-weight:700;color:var(--muted);min-width:2.6rem;}
+.form-msg{display:none;font-size:.9rem;line-height:1.45;color:var(--err);background:#FFF7F8;border:1px solid #F1C4CB;border-radius:8px;padding:.5rem .7rem;}
+.form-msg.show{display:block;}
+.form-msg.warnmsg{color:#6B3F00;background:#FFF8EC;border-color:#EBCB95;}
+.sub-status{font-size:.9rem;display:flex;align-items:center;gap:.45rem;color:var(--ok);font-weight:600;}
+.sub-dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex-shrink:0;}
+.answer-reveal{margin-top:.2rem;border-radius:8px;overflow:hidden;border:1px solid var(--line);font-size:.9rem;}
+.reveal-head{background:var(--panel);padding:.45rem .8rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line);}
+
+@media (max-width:480px){
+  .ans-row{flex-direction:column;align-items:stretch;gap:.25rem;}
+  .ans-label{min-width:0;}
+  .round-title{font-size:1.05rem;}
+  .round-timer{font-size:1.9rem;}
+  .now-row{grid-template-columns:62px 1fr;}
+}
 
 /* PITCH DECK BUILDER */
-.pitch-builder{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
-.pb-head{background:var(--dark);padding:.8rem 1rem;display:flex;align-items:center;gap:.75rem;}
-.pb-head-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;color:#fff;letter-spacing:.05em;text-transform:uppercase;}
-.pb-head-sub{font-size:.78rem;color:rgba(255,255,255,.55);}
-.pb-tabs{display:flex;border-bottom:1px solid var(--border);}
-.pb-tab{flex:1;padding:.6rem .5rem;text-align:center;font-size:.78rem;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;}
-.pb-tab.active{color:var(--red);border-bottom-color:var(--red);}
-.pb-edit{padding:1rem;}
-.pb-field{margin-bottom:.75rem;}
-.pb-field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:.3rem;}
-.pb-field input,.pb-field textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:5px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.9rem;padding:.44rem .65rem;outline:none;transition:border-color .2s;}
-.pb-field input:focus,.pb-field textarea:focus{border-color:var(--gold-bd);background:#fff;}
-.pb-field textarea{resize:vertical;min-height:56px;}
-.pb-field .char-hint{font-size:.7rem;color:var(--muted);margin-top:.2rem;}
+.pitch-builder{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.pb-head{background:var(--panel);border-bottom:1px solid var(--line);padding:.8rem 1rem;}
+.pb-head-title{font-size:1.05rem;font-weight:700;}
+.pb-head-sub{font-size:.88rem;color:var(--muted);}
+.pb-tabs{display:flex;border-bottom:1px solid var(--line);}
+.pb-tab{flex:1;padding:.65rem .5rem;text-align:center;font-size:.92rem;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;}
+.pb-tab.active{color:var(--scarlet);border-bottom-color:var(--scarlet);}
+.pb-edit{padding:1rem;display:flex;flex-direction:column;gap:.9rem;}
+.pb-field{display:flex;flex-direction:column;gap:.35rem;}
+.pb-field label{display:block;font-size:.95rem;font-weight:700;}
+.pb-time{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;padding:.05rem .5rem;margin-left:.35rem;vertical-align:middle;}
+.pb-field input,.pb-field textarea{width:100%;background:#fff;border:1px solid #C9C0AE;border-radius:8px;color:var(--ink);font-family:inherit;font-size:16px;padding:.55rem .65rem;outline:none;}
+.pb-field input:focus,.pb-field textarea:focus{border-color:var(--info);box-shadow:0 0 0 2px rgba(31,95,153,.15);}
+.pb-field textarea{resize:vertical;min-height:72px;line-height:1.4;}
+.pb-field .missing{border-color:var(--err);background:#FFF7F8;}
+.char-hint{font-size:.85rem;color:var(--muted);}
+.pb-field .example{font-size:.86rem;}
 
 /* SLIDE PREVIEW */
 .pb-preview{padding:1rem;}
-.slide-frame{background:var(--dark);border-radius:8px;aspect-ratio:16/9;padding:1.5rem;display:flex;flex-direction:column;position:relative;overflow:hidden;}
-.slide-frame::before{content:'';position:absolute;top:0;left:0;width:5px;height:100%;background:var(--red);}
-.slide-team{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.3rem;padding-left:.75rem;}
-.slide-hook{font-family:'Barlow Condensed',sans-serif;font-size:clamp(.9rem,2.5vw,1.2rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:.5rem;padding-left:.75rem;}
+.slide-frame{background:var(--ink);border-radius:8px;aspect-ratio:16/9;padding:1.2rem;display:flex;flex-direction:column;position:relative;overflow:hidden;}
+.slide-frame::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;background:var(--scarlet);}
+.slide-team{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:.3rem;padding-left:.75rem;}
+.slide-hook{font-size:clamp(.9rem,2.6vw,1.2rem);font-weight:700;color:#fff;line-height:1.2;margin-bottom:.5rem;padding-left:.75rem;}
 .slide-grid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;flex:1;padding-left:.75rem;}
-.slide-cell{background:rgba(255,255,255,.06);border-radius:4px;padding:.4rem .5rem;}
-.slide-cell-label{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.2rem;}
-.slide-cell-text{font-size:.7rem;line-height:1.4;color:rgba(255,255,255,.8);}
-.slide-cell.insight .slide-cell-label{color:var(--gold-bd);}
-.slide-cell.strategy .slide-cell-label{color:#4ADE80;}
-.slide-cell.metric .slide-cell-label{color:#60A5FA;}
-.slide-cell.gap .slide-cell-label{color:#F87171;}
-.slide-placeholder{color:rgba(255,255,255,.25);font-style:italic;}
+.slide-cell{background:rgba(255,255,255,.08);border-radius:4px;padding:.4rem .5rem;overflow:hidden;}
+.slide-cell-label{font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.2rem;color:#fff;}
+.slide-cell-text{font-size:.7rem;line-height:1.35;color:rgba(255,255,255,.85);}
+.slide-cell.insight .slide-cell-label{color:#FFD27A;}
+.slide-cell.strategy .slide-cell-label{color:#9EE2A3;}
+.slide-cell.metric .slide-cell-label{color:#A9CBEF;}
+.slide-cell.gap .slide-cell-label{color:#FFA8A8;}
+.slide-placeholder{color:rgba(255,255,255,.35);font-style:italic;}
 
-/* PITCH / VOTE / BRIEF screens */
-.info-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;text-align:center;}
-.info-icon{font-size:2.5rem;margin-bottom:.75rem;}
-.info-title{font-family:'Barlow Condensed',sans-serif;font-size:1.6rem;font-weight:700;margin-bottom:.5rem;}
-.info-sub{font-size:.9rem;color:var(--muted);line-height:1.6;}
-.judge-box{background:var(--gold-bg);border-left:3px solid var(--gold-bd);border-radius:0 5px 5px 0;padding:.65rem .9rem;font-size:.87rem;line-height:1.6;text-align:left;margin-top:.85rem;}
-.judge-box strong{color:var(--gold);}
-.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem;}
-.vote-btn{background:var(--surface);border:2px solid var(--border);border-radius:10px;padding:1.1rem .75rem;text-align:center;cursor:pointer;transition:all .15s;font-family:'Barlow',sans-serif;user-select:none;}
-.vote-btn:hover{border-color:var(--gold-bd);background:var(--gold-bg);transform:translateY(-2px);}
-.vote-btn.voted{border-color:var(--gold-bd);background:var(--gold-bg);cursor:default;}
-.vote-btn.own-team{opacity:.4;cursor:not-allowed;}
-.vote-name{font-family:'Barlow Condensed',sans-serif;font-size:1.2rem;font-weight:700;display:block;}
-.vote-note{font-size:.72rem;color:var(--muted);display:block;margin-top:.2rem;}
+/* PITCH / VOTE */
+.judge-box{text-align:left;}
+.judge-box ul{margin:.25rem 0 0 1.1rem;}
+.judge-box li{margin:.15rem 0;}
+.notes-grid{display:flex;flex-direction:column;gap:.45rem;font-size:.95rem;}
+.notes-grid div b{display:inline-block;min-width:78px;}
+.vote-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.25rem;}
+.vote-btn{background:#fff;border:2px solid var(--line);border-radius:10px;padding:1rem .6rem;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);user-select:none;}
+.vote-btn:hover{border-color:var(--scarlet);}
+.vote-btn.voted{border-color:var(--ok);background:#EEF6EE;cursor:default;}
+.vote-btn.own-team{opacity:.45;cursor:not-allowed;}
+.vote-name{font-size:1.1rem;font-weight:700;display:block;word-break:break-word;}
+.vote-note{font-size:.8rem;color:var(--muted);display:block;margin-top:.2rem;}
 .answer-reveal{animation:fadeIn .4s;}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
 
 /* BRIEF SCREEN */
-.brief-card{background:var(--red);border-radius:10px;padding:1.4rem 1.4rem 1.2rem;margin-bottom:1rem;}
-.brief-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.4rem;}
-.brief-title{font-family:'Barlow Condensed',sans-serif;font-size:1.8rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:.65rem;}
-.brief-text{font-size:.9rem;line-height:1.65;color:rgba(255,255,255,.88);}
-.rounds-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.2rem;margin-bottom:.85rem;}
-.rounds-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:.75rem;}
-.round-row{display:flex;gap:.75rem;align-items:flex-start;margin-bottom:.6rem;}
-.round-row:last-child{margin-bottom:0;}
-.round-num{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;padding:.18rem .48rem;border-radius:3px;color:#fff;flex-shrink:0;margin-top:.12rem;}
-.round-row-title{font-weight:600;font-size:.92rem;}
-.round-row-sub{font-size:.8rem;color:var(--muted);margin-top:.1rem;}
-.roles-card{background:var(--light);border:1px solid var(--border);border-radius:8px;padding:.85rem 1rem;font-size:.85rem;color:var(--muted);line-height:1.6;text-align:center;}
+.round-row{display:flex;gap:.75rem;align-items:flex-start;padding:.5rem 0;border-top:1px solid var(--line);}
+.round-row:first-of-type{border-top:none;}
+.round-num{font-weight:700;font-size:.8rem;padding:.15rem .45rem;border-radius:4px;color:#fff;background:var(--scarlet);flex-shrink:0;margin-top:.12rem;min-width:2.1rem;text-align:center;}
+.round-row-title{font-weight:700;font-size:.98rem;}
+.round-row-sub{font-size:.9rem;color:var(--muted);margin-top:.1rem;}
 
 /* TOAST */
-.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(60px);background:var(--dark);color:#fff;border-radius:6px;padding:.6rem 1.1rem;font-size:.85rem;z-index:1000;transition:transform .25s;white-space:nowrap;}
+.toast{position:fixed;bottom:1.25rem;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:8px;padding:.65rem 1.1rem;font-size:.95rem;z-index:1000;transition:transform .25s;max-width:92vw;text-align:center;}
 .toast.show{transform:translateX(-50%) translateY(0);}
-.toast.ok{background:var(--green);}
-.toast.err{background:var(--red);}
+.toast.ok{background:var(--ok);}
+.toast.err{background:var(--err);}
 </style>
 </head>
 <body>
 
+<div class="vo-bar" id="vo-bar">View only. Your team's laptop submits and votes.</div>
+
 <!-- CLAIM -->
 <div id="screen-claim" class="screen active">
-  <div class="claim-inner">
-    <div class="claim-logo">THE<em>BASH</em>BRIEF</div>
-    <div class="claim-card">
+  <div class="topbar">
+    <div class="tb-left"><div class="tb-course">MRKT 441 · Digital Marketing</div><div class="tb-activity">The Bash Brief</div></div>
+  </div>
+  <div class="page-body">
+    <div class="claim-logo">The <span>Bash</span> Brief</div>
+    <div class="now-card">
+      <div class="now-title">Right now</div>
+      <div class="now-row"><div class="now-k">Doing</div><div>Joining your team for today's activity.</div></div>
+      <div class="now-row"><div class="now-k">Time</div><div>About 3 minutes, until your instructor starts Round 1.</div></div>
+      <div class="now-row"><div class="now-k">Submit</div><div>A team number and a group name, then tap <b>Join</b>.</div></div>
+    </div>
+    <div class="card">
       <h2>Join your team</h2>
-      <p>Pick a team number, enter your group name, tap Join.</p>
+      <p class="muted small">One laptop per team joins. If your team number already shows a name, a teammate has joined. Work together on that laptop.</p>
+      <span class="field-label">1. Pick your team number</span>
       <div class="team-grid" id="team-grid"></div>
+      <label class="field-label" for="group-name-inp">2. Type a group name (shown on the class screen)</label>
       <div class="name-row">
-        <input class="name-inp" id="group-name-inp" placeholder="Your group name…" maxlength="30" />
-        <button class="join-btn" onclick="joinTeam()" id="join-btn">Join →</button>
+        <input class="name-inp" id="group-name-inp" placeholder="e.g. The Analysts" maxlength="30" autocomplete="off" />
+        <button class="join-btn" onclick="joinTeam()" id="join-btn">Join</button>
       </div>
-      <div style="font-size:.75rem;color:var(--muted);line-height:1.5;">MRKT 441 · Social Media Platforms · Back to School Bash</div>
+      <div class="form-msg" id="claim-msg" role="alert"></div>
+      <p class="muted small" style="margin:.6rem 0 0;">Keep this page open and do not refresh it during the game. It moves to the next screen on its own.</p>
+    </div>
+    <div class="card">
+      <h2>On a phone? Follow your team instead</h2>
+      <p class="muted small">Teammates on phones do not join. Once your team's laptop has joined, tap your team below. You will see the same data, questions and timer, but this phone cannot submit or vote.</p>
+      <div class="team-grid" id="follow-grid"></div>
+      <div class="form-msg" id="follow-msg" role="alert"></div>
     </div>
   </div>
 </div>
@@ -205,37 +268,44 @@ textarea.ans-input{resize:vertical;min-height:60px;}
 <!-- BRIEF -->
 <div id="screen-brief" class="screen">
   <div class="topbar">
-    <div class="topbar-logo">THE <em>BASH</em> BRIEF</div>
+    <div class="tb-left"><div class="tb-course">MRKT 441 · Digital Marketing</div><div class="tb-activity">The Bash Brief</div></div>
     <div class="team-tag" id="brief-team-tag">Team ?</div>
   </div>
   <div class="page-body">
-    <div class="brief-card">
-      <div class="brief-label">Your mission</div>
-      <div class="brief-title">You work for UNL's social media team.</div>
-      <div class="brief-text">Last August's Back to School Bash generated three Instagram posts — all shot at the same event, published across three days. You have the real performance data.<br><br>Your job: figure out what worked, what didn't, and pitch a better plan for next year. The most convincing pitch wins the class vote.</div>
+    <div class="now-card">
+      <div class="now-title">Right now</div>
+      <div class="now-row"><div class="now-k">Doing</div><div>You're in. Read your mission and assign the three roles below.</div></div>
+      <div class="now-row"><div class="now-k">Time</div><div>Until your instructor starts Round 1. This screen changes on its own.</div></div>
+      <div class="now-row"><div class="now-k">Submit</div><div>Nothing yet.</div></div>
     </div>
-    <div class="rounds-card">
-      <div class="rounds-title">Three rounds</div>
-      <div class="round-row"><div class="round-num" style="background:var(--green)">01</div><div><div class="round-row-title">Analyst Unlocks — 8 min</div><div class="round-row-sub">Apply the metrics your instructor taught you to the real campaign data</div></div></div>
-      <div class="round-row"><div class="round-num" style="background:var(--teal)">02</div><div><div class="round-row-title">Strategist Builds — 12 min</div><div class="round-row-sub">Interpret what the numbers mean and build a concrete recommendation</div></div></div>
-      <div class="round-row"><div class="round-num" style="background:var(--gold)">03</div><div><div class="round-row-title">Presenter Preps — 5 min</div><div class="round-row-sub">Build your one-slide pitch deck — you present to the whole class</div></div></div>
+    <div class="scenario-card">
+      <div class="scenario-label">Your mission</div>
+      <div class="scenario-title">You work for UNL's social media team.</div>
+      <div class="scenario-body">Last August's Back to School Bash generated three Instagram posts, all shot at the same event and published across three days. You have the real performance data.<br><br>Your job: figure out what worked, what didn't, and pitch a better plan for next year. The most convincing pitch wins the class vote.</div>
     </div>
-    <div class="roles-card"><strong style="color:var(--text);">Assign your roles now:</strong> Data Analyst · Strategist · Presenter<br>Keep this screen open — the game starts automatically.</div>
+    <div class="card">
+      <h2>How the game runs</h2>
+      <div class="round-row"><div class="round-num">R1</div><div><div class="round-row-title">Analyst Unlocks · 8 min · 9 pts</div><div class="round-row-sub">Calculate engagement rate, non-follower views and follower conversion rate for each post, then write a one-sentence headline. Graded instantly.</div></div></div>
+      <div class="round-row"><div class="round-num">R2</div><div><div class="round-row-title">Strategist Builds · 12 min · 7 pts</div><div class="round-row-sub">Pick the best post, the best format, what to boost, and a success metric. Mostly dropdowns. Graded instantly.</div></div></div>
+      <div class="round-row"><div class="round-num">R3</div><div><div class="round-row-title">Presenter Preps · 5 min</div><div class="round-row-sub">Fill in a one-slide pitch: Hook, Insight, Strategy, Gap.</div></div></div>
+      <div class="round-row"><div class="round-num">Pitch</div><div><div class="round-row-title">1 minute per team · 5 pts</div><div class="round-row-sub">Your Presenter pitches to the class. Your instructor scores clarity.</div></div></div>
+      <div class="round-row"><div class="round-num">Vote</div><div><div class="round-row-title">Class vote · 5 pts</div><div class="round-row-sub">Every team votes for the most convincing pitch (not their own).</div></div></div>
+    </div>
+    <div class="tip"><span class="box-label">Assign your roles now</span><b>Data Analyst</b> leads Round 1 (the math). <b>Strategist</b> leads Round 2 (the plan). <b>Presenter</b> leads Round 3 and gives the 1-minute pitch.</div>
   </div>
 </div>
 
 <!-- GAME -->
 <div id="screen-game" class="screen">
   <div class="topbar">
-    <div class="topbar-logo">THE <em>BASH</em> BRIEF</div>
-    <div style="font-size:.72rem;color:#8888AA;letter-spacing:.06em;text-transform:uppercase;" id="s-round-chip"></div>
+    <div class="tb-left"><div class="tb-course">MRKT 441 · Digital Marketing</div><div class="tb-activity">The Bash Brief · <span class="tb-chip" id="s-round-chip"></span></div></div>
     <div class="team-tag" id="s-team-tag">Team ?</div>
   </div>
   <div class="prog-track"><div class="prog-fill" id="s-prog" style="width:0%"></div></div>
   <div class="round-header">
     <div class="round-badge" id="s-round-badge">Round 01</div>
     <div class="round-title" id="s-round-title">Analyst Unlocks</div>
-    <div class="round-timer" id="s-timer">8:00</div>
+    <div class="round-timer" id="s-timer" aria-live="off">8:00</div>
   </div>
   <div class="page-body" id="s-page-body"></div>
 </div>
@@ -243,15 +313,27 @@ textarea.ans-input{resize:vertical;min-height:60px;}
 <!-- PITCH -->
 <div id="screen-pitch" class="screen">
   <div class="topbar">
-    <div class="topbar-logo">THE <em>BASH</em> BRIEF</div>
+    <div class="tb-left"><div class="tb-course">MRKT 441 · Digital Marketing</div><div class="tb-activity">The Bash Brief · Pitches</div></div>
     <div class="team-tag" id="p-team-tag">Team ?</div>
   </div>
   <div class="page-body">
-    <div class="info-card">
-      <div class="info-icon">🎤</div>
-      <div class="info-title">Pitch Time</div>
-      <div class="info-sub">Listen carefully. Each team has 2 minutes. Take notes — you'll vote on the most convincing strategy when all teams are done.</div>
-      <div class="judge-box"><strong>Judge each pitch on:</strong><br>📊 Did they use real numbers from the data?<br>🎯 Did they name a specific format and schedule?<br>💬 Could they explain the reasoning behind their choices?</div>
+    <div class="now-card">
+      <div class="now-title">Right now: pitch time</div>
+      <div class="now-row"><div class="now-k">Doing</div><div>Teams pitch one at a time. Listen and take notes for the vote.</div></div>
+      <div class="now-row"><div class="now-k">Time</div><div><b>1 minute per team</b> (about 10 minutes for all six). Your instructor runs the timer on the main screen.</div></div>
+      <div class="now-row"><div class="now-k">Submit</div><div>Nothing now. After the last pitch, this screen turns into the vote.</div></div>
+    </div>
+    <div class="tip judge-box"><span class="box-label">Judge each pitch on</span>
+      <ul>
+        <li>Did they use real numbers from the data?</li>
+        <li>Did they name a specific format, schedule and post to boost?</li>
+        <li>Could they explain why, and name what the data does not show?</li>
+      </ul>
+    </div>
+    <div class="card" id="p-notes-card">
+      <h2>Your pitch notes</h2>
+      <p class="muted small">When your team is called, your Presenter can read from here. Aim for Hook 0–10s, Insight 10–25s, Strategy 25–50s, Gap 50–60s.</p>
+      <div class="notes-grid" id="p-notes"><div class="muted">You have not filled in a pitch deck yet.</div></div>
     </div>
   </div>
 </div>
@@ -259,28 +341,35 @@ textarea.ans-input{resize:vertical;min-height:60px;}
 <!-- VOTE -->
 <div id="screen-vote" class="screen">
   <div class="topbar">
-    <div class="topbar-logo">THE <em>BASH</em> BRIEF</div>
+    <div class="tb-left"><div class="tb-course">MRKT 441 · Digital Marketing</div><div class="tb-activity">The Bash Brief · Class Vote</div></div>
     <div class="team-tag" id="v-team-tag">Team ?</div>
   </div>
   <div class="page-body">
+    <div class="now-card">
+      <div class="now-title">Right now: class vote</div>
+      <div class="now-row"><div class="now-k">Doing</div><div>Vote for the team that made the most convincing case. <b>Not your own team.</b></div></div>
+      <div class="now-row"><div class="now-k">Time</div><div>About 3 minutes. Your instructor closes the vote.</div></div>
+      <div class="now-row"><div class="now-k">Submit</div><div>One tap on a team below. Your vote is final and cannot be changed.</div></div>
+    </div>
     <div class="task-card">
       <div class="task-head">
-        <div>
-          <div class="task-director">Class Vote</div>
+        <div style="flex:1;">
+          <div class="task-code">Class vote</div>
           <div class="task-q">Which team made the most convincing case?</div>
         </div>
+        <span class="pts-badge">5 pts shared</span>
       </div>
       <div class="task-body">
-        <div class="context-box">Vote for the strategy you found most convincing — <strong>not your own team.</strong> You're judging the argument and the data behind it, not the presenter. 5 points split proportionally by vote share.</div>
+        <div class="context-box">Judge the argument and the data behind it, not the presenter. The 5 vote points are split between teams by their share of the votes.</div>
         <div class="vote-grid" id="vote-grid"></div>
-        <div id="vote-loading" style="text-align:center;padding:1rem;font-size:.85rem;color:var(--muted);">Loading teams…</div>
-        <div id="voted-msg" style="display:none;margin-top:.75rem;font-size:.88rem;color:var(--green);font-weight:600;text-align:center;">✓ Your vote is in</div>
+        <div id="vote-loading" style="text-align:center;padding:1rem;font-size:.9rem;color:var(--muted);">Loading teams…</div>
+        <div id="voted-msg" style="display:none;margin-top:.5rem;font-size:.95rem;color:var(--ok);font-weight:700;text-align:center;">Your vote is in. Thanks!</div>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 // ══════════════════════════════════════════════════════
@@ -288,19 +377,25 @@ textarea.ans-input{resize:vertical;min-height:60px;}
 // ══════════════════════════════════════════════════════
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbybSi0XHFrS_t2Nc799_A8-8_W4398ooPciUPDWdPhOa3v0zF0olZuN_gPmZCu0kPA2lA/exec';
 const TEAM_COLORS = ['#166534','#0F5264','#CC0000','#7A3800','#4A1A6E','#1A3A6E'];
+const PITCH_MINUTES_TEXT = '1 minute'; // default pitch length shown to students
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 // ══════════════════════════════════════════════════════
 // DATA
 // ══════════════════════════════════════════════════════
 const POST_DATA = [
-  {label:'Total Views',               p1:'6,605',         p2:'29,684 ★',      p3:'7,245',        hi:[0,1,0]},
-  {label:'Followers / Non-followers', p1:'34.8% / 19.2%', p2:'42.6% / 57.4%', p3:'51.7% / 48.3%',hi:[0,0,0]},
-  {label:'New Followers',             p1:'8',             p2:'18 ★',          p3:'8',            hi:[0,1,0]},
-  {label:'Likes',                     p1:'240',           p2:'612',           p3:'298',          hi:[0,0,0]},
-  {label:'Shares',                    p1:'12',            p2:'74',            p3:'20',           hi:[0,0,0]},
-  {label:'Saves',                     p1:'5',             p2:'9',             p3:'3',            hi:[0,0,0]},
-  {label:'Comments',                  p1:'0',             p2:'2',             p3:'0',            hi:[0,0,0]},
-  {label:'TOTAL INTERACTIONS',        p1:'257',           p2:'701',           p3:'323',          tot:true},
+  {label:'Total Views',                p1:'6,605',  p2:'29,684 ★', p3:'7,245', hi:[0,1,0]},
+  {label:'Follower % of views',        p1:'80.8%',  p2:'42.6%',    p3:'51.7%', hi:[0,0,0]},
+  {label:'Non-follower % of views',    p1:'19.2%',  p2:'57.4%',    p3:'48.3%', hi:[0,0,0], nf:true},
+  {label:'New Followers',              p1:'8',      p2:'18 ★',     p3:'8',     hi:[0,1,0]},
+  {label:'Likes',                      p1:'240',    p2:'616',      p3:'300',   hi:[0,0,0]},
+  {label:'Shares',                     p1:'12',     p2:'74',       p3:'20',    hi:[0,0,0]},
+  {label:'Saves',                      p1:'5',      p2:'9',        p3:'3',     hi:[0,0,0]},
+  {label:'Comments',                   p1:'0',      p2:'2',        p3:'0',     hi:[0,0,0]},
+  {label:'TOTAL INTERACTIONS',         p1:'257',    p2:'701',      p3:'323',   tot:true},
 ];
 
 const ROUNDS_CFG = [
@@ -309,21 +404,40 @@ const ROUNDS_CFG = [
   {label:'Round 03',title:'Presenter Preps',  badge:'bg-gold',  secs:300},
 ];
 
+// What / how long / what to submit, shown at the top of each round
+const ROUND_GUIDE = [
+  {
+    doing:'Calculate three metrics for each of the 3 Bash posts, then write a one-sentence headline. Your <b>Data Analyst</b> leads.',
+    time:'<b>8 minutes</b> (timer above). Aim for about 2 minutes per task.',
+    submit:'4 tasks, <b>R1A to R1D</b>. Each task has its own Submit button and can be submitted <b>once</b>. You then see right away what you got right, with the working.',
+  },
+  {
+    doing:'Turn your numbers into a plan: best post, best format, what to boost, and how to measure success. Your <b>Strategist</b> leads.',
+    time:'<b>12 minutes</b> (timer above). About 3 minutes per task.',
+    submit:'4 tasks, <b>R2A to R2D</b>, mostly dropdowns plus one number. One submit per task, graded instantly.',
+  },
+  {
+    doing:'Build the one slide your <b>Presenter</b> will pitch to the class. Your Round 1 and Round 2 answers are below for reference.',
+    time:'<b>5 minutes</b> to build (timer above). Then each team pitches for <b>' + PITCH_MINUTES_TEXT + '</b>.',
+    submit:'One pitch deck with 4 parts (Hook, Insight, Strategy, Gap), sent once with the button at the bottom. Your instructor reads it before you present.',
+  },
+];
+
 const SCENARIOS = [
   {
     label:'The Situation',
     title:'Your director wants answers by end of day.',
-    body:'The Back to School Bash just wrapped. Three posts, three days, one event. Your director has the raw data but no time to analyze it — that\'s your job. She needs to know which post performed best and why. But first, she needs to know what <strong>"best"</strong> even means for each metric your instructor covered in class. Apply those metrics to this campaign.',
+    body:'The Back to School Bash just wrapped. Three posts, three days, one event. Your director has the raw data but no time to analyze it. That\'s your job. She needs to know which post performed best and why. But first, she needs to know what <strong>"best"</strong> even means for each metric your instructor covered in class. Apply those metrics to this campaign.',
   },
   {
     label:'The Brief',
     title:'Now turn the numbers into a strategy.',
-    body:'You\'ve run the numbers. Now your director needs something actionable: a recommendation she can take to next year\'s planning meeting. She doesn\'t want a spreadsheet — she wants a <strong>specific plan</strong>. Which formats, which timing, which post gets the budget. And she wants to know what metric proves the campaign worked.',
+    body:'You\'ve run the numbers. Now your director needs something actionable: a recommendation she can take to next year\'s planning meeting. She doesn\'t want a spreadsheet. She wants a <strong>specific plan</strong>: which formats, which timing, which post gets the budget. And she wants to know what metric proves the campaign worked.',
   },
   {
     label:'Pitch Prep',
     title:'60 seconds to change next year\'s strategy.',
-    body:'Your agency has 2 minutes in front of the client. You\'ve done the analysis, built the strategy — now you need to sell it. Use the pitch deck builder below to structure your argument. Hook them fast, back it with data, make a clear recommendation, and show you know your blind spots.',
+    body:'Your agency has ' + PITCH_MINUTES_TEXT + ' in front of the client. You\'ve done the analysis and built the strategy. Now you need to sell it. Use the pitch deck builder below: hook them fast, back it with data, make a clear recommendation, and show you know your blind spots.',
   },
 ];
 
@@ -331,74 +445,98 @@ const TASKS = [
   [
     {
       id:'r1a', pts:3, type:'number',
-      director:"Your director asks: 'Which post actually got people to engage — not just see it?'",
-      q:'Calculate the Engagement Rate for all 3 posts.',
-      context:"Engagement Rate shows how many people responded to what they saw. It is the fairness metric when post sizes vary. Apply the metric your instructor taught you.",
+      director:"Your director asks: 'Which post actually got people to engage, not just see it?'",
+      q:'Calculate the engagement rate (ER) for each of the 3 posts.',
+      context:'Engagement rate lets you compare posts fairly even when one post got far more views than another.',
+      define:'<b>Engagement rate</b>: the share of views that turned into an interaction (a like, share, save or comment).',
+      formula:'<div><b>Formula:</b> Total Interactions ÷ Total Views × 100</div><div><b>Use rows:</b> TOTAL INTERACTIONS and Total Views, in the same post column</div><div><b>Enter as:</b> a percent with 2 decimals, number only, e.g. <code>5.12</code> (no % sign)</div>',
+      hint:'<b>Check yourself:</b> ER is a percent, so type <code>5.12</code>, not the fraction <code>0.0512</code>.',
+      submitNote:'Submit: 3 numbers.',
       fields:[
-        {label:'Post 1 ER (%)', id:'p1er', type:'number', placeholder:'Enter %'},
-        {label:'Post 2 ER (%)', id:'p2er', type:'number', placeholder:'Enter %'},
-        {label:'Post 3 ER (%)', id:'p3er', type:'number', placeholder:'Enter %'},
+        {label:'Post 1 ER (%)', id:'p1er', type:'number', placeholder:'e.g. 5.12', unit:'%'},
+        {label:'Post 2 ER (%)', id:'p2er', type:'number', placeholder:'e.g. 5.12', unit:'%'},
+        {label:'Post 3 ER (%)', id:'p3er', type:'number', placeholder:'e.g. 5.12', unit:'%'},
       ]
     },
     {
       id:'r1b', pts:3, type:'number',
       director:"Your director asks: 'How many real new people did each post actually reach?'",
       q:'Calculate the actual non-follower view count for each post.',
-      context:'The percentages in the data show the split — but your director wants the raw number. 57% of 300 is very different from 57% of 30,000.',
+      context:'The data gives percentages, but your director wants the raw number. 57% of 300 is very different from 57% of 30,000.',
+      define:'<b>Non-follower views</b>: views from people who do <b>not</b> follow UNL\'s account. This is how many new people a post reached.',
+      formula:'<div><b>Formula:</b> Total Views × (Non-follower % ÷ 100)</div><div><b>Use rows:</b> Total Views and <b>Non-follower % of views</b> (the blue row)</div><div><b>Enter as:</b> a whole number of views, no commas, e.g. <code>4210</code> (10,000 views × 42.1% = 4,210)</div>',
+      hint:'<b>Watch the row:</b> the table has two percentage rows, Follower % and Non-follower %. This task needs the <b>non-follower</b> one. Quick check: if a post\'s non-follower % is under 50%, your answer must be less than half of that post\'s total views.',
+      submitNote:'Submit: 3 whole numbers.',
       fields:[
-        {label:'Post 1 non-follower views', id:'p1nf', type:'number', placeholder:'Enter number'},
-        {label:'Post 2 non-follower views', id:'p2nf', type:'number', placeholder:'Enter number'},
-        {label:'Post 3 non-follower views', id:'p3nf', type:'number', placeholder:'Enter number'},
+        {label:'Post 1 non-follower views', id:'p1nf', type:'number', placeholder:'e.g. 4210', unit:'views'},
+        {label:'Post 2 non-follower views', id:'p2nf', type:'number', placeholder:'e.g. 4210', unit:'views'},
+        {label:'Post 3 non-follower views', id:'p3nf', type:'number', placeholder:'e.g. 4210', unit:'views'},
       ]
     },
     {
       id:'r1c', pts:3, type:'number',
       director:"Your director asks: 'Which post was most efficient at turning viewers into followers?'",
-      q:'Calculate the follower conversion rate for each post, then select the most efficient.',
+      q:'Calculate the follower conversion rate for each post, then select the most efficient post.',
       context:'Volume is not efficiency. A post that earned 8 followers from 6,000 views may be doing more strategic work than one that earned 18 from 30,000.',
+      define:'<b>Follower conversion rate</b>: the share of viewers who followed the account after seeing the post. It measures efficiency (a rate), not volume (a count).',
+      formula:'<div><b>Formula:</b> New Followers ÷ Total Views × 100</div><div><b>Use rows:</b> New Followers and Total Views</div><div><b>Enter as:</b> a percent with 3 decimals, number only, e.g. <code>0.245</code> (no % sign). These rates are small, so keep 3 decimals.</div><div><b>Then:</b> pick the post with the <b>highest rate</b> you calculated.</div>',
+      hint:'<b>Check yourself:</b> the post with the most new followers is not automatically the most efficient. Compare your rates, not the follower counts.',
+      submitNote:'Submit: 3 numbers and 1 choice.',
       fields:[
-        {label:'Post 1 conversion (%)', id:'p1cr', type:'number', placeholder:'Enter %'},
-        {label:'Post 2 conversion (%)', id:'p2cr', type:'number', placeholder:'Enter %'},
-        {label:'Post 3 conversion (%)', id:'p3cr', type:'number', placeholder:'Enter %'},
+        {label:'Post 1 conversion (%)', id:'p1cr', type:'number', placeholder:'e.g. 0.245', unit:'%'},
+        {label:'Post 2 conversion (%)', id:'p2cr', type:'number', placeholder:'e.g. 0.245', unit:'%'},
+        {label:'Post 3 conversion (%)', id:'p3cr', type:'number', placeholder:'e.g. 0.245', unit:'%'},
         {label:'Most efficient post', id:'winner', type:'select', options:['Select…','Post 1','Post 2','Post 3']},
       ]
     },
     {
       id:'r1d', pts:0, type:'text',
-      director:"Your director asks: 'Give me the one-sentence headline — what does this data say?'",
+      director:"Your director asks: 'Give me the one-sentence headline. What does this data say?'",
       q:'Write one sentence that captures the key insight across all three posts.',
-      context:'She will not read a spreadsheet. She needs the "so what" — the strategic finding a marketer pulls from the numbers.',
+      context:'She will not read a spreadsheet. She needs the "so what": the strategic finding a marketer pulls from the numbers. Not scored, but your class may be asked to share.',
+      formula:'<div><b>Format:</b> one sentence, about 20 to 35 words.</div><div><b>Include:</b> at least two posts or metrics, the numbers you calculated (with % or "views"), and what it means for the team.</div>',
+      example:'<b>Fictional bakery, three TikToks:</b> "The recipe video had the highest engagement rate (6.8%) but reached few new people, while the storefront tour pulled 12,000 non-follower views, so the tour is the one worth boosting."',
+      submitNote:'Submit: 1 sentence. You will then see a model answer.',
       fields:[
-        {label:'Your one-sentence summary', id:'summary', type:'text', placeholder:'e.g. Post 2 reached the most new people but Post 3 had the highest engagement rate…'},
+        {label:'Your one-sentence summary', id:'summary', type:'text', long:true, placeholder:'Post __ … while Post __ … so …'},
       ]
     },
   ],
   [
     {
       id:'r2a', pts:2, type:'structured',
-      director:"Your director asks: 'Which post reached the most new people — and by how much?'",
-      q:'Select the post with the highest non-follower reach and enter the exact number.',
-      context:'Use your Round 1 calculations. Your director wants the specific figure — not a percentage.',
+      director:"Your director asks: 'Which post reached the most new people, and by how much?'",
+      q:'Select the post with the highest non-follower reach and enter its exact non-follower view count.',
+      context:'Use your Round 1 calculations. Your director wants the specific figure, not a percentage.',
+      define:'<b>Non-follower reach</b>: the non-follower view counts you calculated in Round 1, Task R1B.',
+      formula:'<div><b>Where to look:</b> your Round 1 panel above, or recalculate from the data table (Total Views × Non-follower %).</div><div><b>Enter as:</b> a whole number of views, no commas, e.g. <code>4210</code></div>',
+      submitNote:'Submit: 1 choice and 1 number.',
       fields:[
         {label:'Best reach post', id:'bestpost', type:'select', options:['Select…','Post 1','Post 2','Post 3']},
-        {label:'Its non-follower view count', id:'bestnf', type:'number', placeholder:'Enter number'},
+        {label:'Its non-follower view count', id:'bestnf', type:'number', placeholder:'e.g. 4210', unit:'views'},
       ]
     },
     {
       id:'r2b', pts:2, type:'structured',
-      director:"Your director asks: 'What does the format data tell us — and were zero comments a red flag?'",
+      director:"Your director asks: 'What does the format data tell us, and were zero comments a red flag?'",
       q:'Select which format had more non-follower reach. Then decide: are zero comments on 2 posts a problem?',
       context:'Post format (Reel vs Gallery) and engagement signals tell different stories about how content travels on Instagram.',
+      define:'<b>Reel</b>: a short vertical video that plays full-screen and also appears in Instagram\'s Reels tab. <b>Gallery</b> (also called a carousel): one post with several photos or videos that people swipe through.',
+      formula:'<div><b>Where to look:</b> each post\'s format is in the column header (Post 1 · Reel, and so on). Compare non-follower views by format.</div><div><b>For comments:</b> look at the other interaction rows (likes, shares, saves) before you decide.</div>',
+      submitNote:'Submit: 2 choices.',
       fields:[
         {label:'Format with more reach', id:'format', type:'select', options:['Select…','Reel','Gallery']},
-        {label:'Zero comments — a problem?', id:'comments', type:'select', options:['Select…','Yes — signals low engagement','No — normal for visual content']},
+        {label:'Zero comments: a problem?', id:'comments', type:'select', options:['Select…','Yes — signals low engagement','No — normal for visual content']},
       ]
     },
     {
       id:'r2c', pts:2, type:'structured',
-      director:"Your director asks: 'Which post gets the paid budget — and what format do we use next year?'",
+      director:"Your director asks: 'Which post gets the paid budget, and what format do we use next year?'",
       q:'Select which post to boost with paid spend. Then choose the format for each post next year.',
       context:'Boost the post that has already proven it reaches new audiences organically. For format, let the data guide the decision.',
+      define:'<b>Boost</b>: paying Instagram to show a post you already published to more people, including people who don\'t follow you. It amplifies an existing post; it does not create a new one.',
+      formula:'<div><b>Choose:</b> one post to boost, and a format (Reel or Gallery) for each of the three posts.</div><div>Be ready to explain each format choice in your pitch.</div>',
+      submitNote:'Submit: 4 choices.',
       fields:[
         {label:'Boost this post', id:'boost', type:'select', options:['Select…','Post 1','Post 2','Post 3']},
         {label:'Post 1 format next year', id:'fmt1', type:'select', options:['Select…','Reel','Gallery']},
@@ -411,6 +549,8 @@ const TASKS = [
       director:"Your director asks: 'How do we prove this campaign worked next year?'",
       q:'Select the metric you would use to measure success.',
       context:'Choose the metric that best matches your strategy goal. Each tells a different story.',
+      formula:'<div><b>Match the goal:</b> reaching new people, content people respond to, or growing the follower base. Pick the metric that measures the goal of <b>your</b> plan.</div>',
+      submitNote:'Submit: 1 choice.',
       fields:[
         {label:'Success metric', id:'metric', type:'select', options:[
           'Select…',
@@ -424,13 +564,32 @@ const TASKS = [
   ],
   [
     {id:'r3a', pts:5, type:'pitch', isPitchBuilder:true,
-      director:'Your agency has 2 minutes. Make them count.',
+      director:'Your agency has ' + PITCH_MINUTES_TEXT + '. Make it count.',
       q:'Build your one-slide pitch deck.',
-      context:'Your Round 1 and Round 2 answers are available for reference below. Structure your pitch: hook, insight, strategy, gap.',
+      context:'Fill in the four parts below, in the order your Presenter will say them. Check the slide preview, then tap <b>Submit pitch deck</b> once. The 5 pitch points come from your instructor\'s clarity score when you present.',
     },
   ],
 ];
 
+// Pitch builder parts (ids are fixed; timing is for a 1-minute pitch)
+const PITCH_FIELDS = [
+  {id:'pb-hook', tag:'input', max:120, label:'Hook', time:'0–10 sec',
+    ask:'What surprised you most in the data?',
+    hint:'One punchy sentence with one number.',
+    example:'"Our cheapest video beat our professional shoot by 4 to 1."'},
+  {id:'pb-insight', tag:'textarea', max:220, label:'Insight', time:'10–25 sec',
+    ask:'Best post plus your key metric finding.',
+    hint:'Name the post and cite 1 or 2 numbers from Round 1 (with % or "views").',
+    example:'"The 15-second latte-art clip reached 9,400 non-followers, while the menu post had the best engagement rate at 6.1%."'},
+  {id:'pb-strategy', tag:'textarea', max:280, label:'Strategy', time:'25–50 sec',
+    ask:'Formats, schedule, what to boost, and your success metric.',
+    hint:'Be specific: which format for each post, which day, which post gets paid spend, which metric proves it worked.',
+    example:'"Next fall: two latte-art clips on Thursdays and one menu carousel on Monday, boost the clip that reaches the most non-followers, and judge success by non-follower views."'},
+  {id:'pb-gap', tag:'input', max:120, label:'Gap', time:'50–60 sec',
+    ask:'One thing the data does not show.',
+    hint:'One sentence naming a question you cannot answer from this table.',
+    example:'"We can\'t tell whether any of those viewers actually came into the shop."'},
+];
 
 const ANSWER_KEY = {
   r1a: [
@@ -447,13 +606,13 @@ const ANSWER_KEY = {
     {answer:'0.121%', working:'8 ÷ 6,605 × 100 = 0.121%', tol:0.008},
     {answer:'0.061%', working:'18 ÷ 29,684 × 100 = 0.061%', tol:0.008},
     {answer:'0.110%', working:'8 ÷ 7,245 × 100 = 0.110%', tol:0.008},
-    {answer:'Post 1', working:'Post 1 had the highest conversion rate (0.121%) — it earned 8 followers from only 6,605 views, the most efficient of the three.', tol:null},
+    {answer:'Post 1', working:'Post 1 had the highest conversion rate (0.121%). It earned 8 followers from only 6,605 views, the most efficient of the three.', tol:null},
   ],
   r1d: [
     {answer:'See below', working:'Post 2 reached the most new people (17,039 non-follower views). Post 3 had the best engagement rate (4.46%). Post 1 was the most efficient at converting viewers to followers (0.121%). A good summary captures one of these tensions.', tol:null},
   ],
   r2a: [
-    {answer:'Post 2', working:'Post 2 had 17,039 non-follower views — far more than Post 1 (1,268) or Post 3 (3,499).', tol:null},
+    {answer:'Post 2', working:'Post 2 had 17,039 non-follower views, far more than Post 1 (1,268) or Post 3 (3,499).', tol:null},
     {answer:'17,039', working:'29,684 × 57.4% = 17,039 non-follower views', tol:200},
   ],
   r2b: [
@@ -462,12 +621,12 @@ const ANSWER_KEY = {
   ],
   r2c: [
     {answer:'Post 2', working:'Post 2 already proved it can reach new audiences organically (17,039 non-follower views). Paid spend amplifies what already works.', tol:null},
-    {answer:'Your choice', working:'Any format is defensible if data-backed. Post 1 was a Reel — consider whether keeping Reel or switching to Gallery makes strategic sense based on your Round 1 findings.', tol:null},
-    {answer:'Gallery recommended', working:'Post 2 (Gallery) had 17,039 non-follower views — far more than the Reels. Repeating the gallery format makes strategic sense.', tol:null},
-    {answer:'Your choice', working:'Any format works for Post 3 — but consider testing Gallery instead of Reel to see if format explains the lower reach vs Post 2 (both published on similar days).', tol:null},
+    {answer:'Your choice', working:'Any format is defensible if data-backed. Post 1 was a Reel. Consider whether keeping Reel or switching to Gallery makes strategic sense based on your Round 1 findings.', tol:null},
+    {answer:'Gallery recommended', working:'Post 2 (Gallery) had 17,039 non-follower views, far more than the Reels. Repeating the gallery format makes strategic sense.', tol:null},
+    {answer:'Your choice', working:'Any format works for Post 3, but consider testing Gallery instead of Reel to see if format explains the lower reach vs Post 2 (both published on similar days).', tol:null},
   ],
   r2d: [
-    {answer:'__multi__:engagement|non-follower|conversion', working:'Engagement Rate, non-follower views, or follower conversion rate are all defensible — each ties to a specific strategy goal. "Total views" alone tells you reach but not quality.', tol:null, display:'ER, non-follower views, or conversion rate'},
+    {answer:'__multi__:engagement|non-follower|conversion', working:'Engagement Rate, non-follower views, or follower conversion rate are all defensible; each ties to a specific strategy goal. "Total views" alone tells you reach but not quality.', tol:null, display:'ER, non-follower views, or conversion rate'},
   ],
 };
 
@@ -486,11 +645,14 @@ let selectedSlot = null;
 let submittedAnswers = {}; // taskId -> array of answer strings
 let phasePolling = null;
 let lastKnownPhase = null;
+let viewOnly = false;      // this phone is following a team and must never write
+let warnedMissing = {};    // taskId -> signature of missing fields already warned about
 
 // ══════════════════════════════════════════════════════
 // COMMS
 // ══════════════════════════════════════════════════════
 async function sendToSheet(payload) {
+  if (viewOnly) return {ok:false, viewOnly:true};
   if (!SCRIPT_URL || SCRIPT_URL.includes('PASTE_YOUR')) return {ok:true};
   try {
     await fetch(SCRIPT_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
@@ -519,6 +681,15 @@ function goTo(id) {
   window.scrollTo(0, 0);
 }
 
+function nowCardHTML(title, g) {
+  return `<div class="now-card">
+    <div class="now-title">${title}</div>
+    <div class="now-row"><div class="now-k">Doing</div><div>${g.doing}</div></div>
+    <div class="now-row"><div class="now-k">Time</div><div>${g.time}</div></div>
+    <div class="now-row"><div class="now-k">Submit</div><div>${g.submit}</div></div>
+  </div>`;
+}
+
 // ══════════════════════════════════════════════════════
 // PHASE POLLING
 // ══════════════════════════════════════════════════════
@@ -528,6 +699,7 @@ function startPhasePolling() {
 }
 
 async function pollPhase() {
+  if (!myTeam) return; // stay on the join screen until this phone has joined a team
   const state = await getFromSheet('state');
   if (!state || !state.phase) return;
   const phase = state.phase;
@@ -546,7 +718,7 @@ function handlePhaseChange(phase) {
   } else if (phase === 'round2' && currentPhase !== 'round2') {
     currentPhase='round2'; goTo('screen-game'); loadRound(2);
   } else if (phase === 'pitch' && currentPhase !== 'pitch') {
-    currentPhase='pitch'; clearInterval(timerInt); goTo('screen-pitch');
+    currentPhase='pitch'; clearInterval(timerInt); renderPitchNotes(); goTo('screen-pitch');
   } else if (phase === 'vote' && currentPhase !== 'vote') {
     currentPhase='vote'; clearInterval(timerInt); hasVoted=false; goTo('screen-vote'); renderVoteButtons();
   }
@@ -578,27 +750,69 @@ function renderTeamGrid() {
   for (let i = 0; i < 6; i++) {
     const taken = takenSlots[i] && !(myTeam?.slot === i);
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'team-btn' + (taken?' taken':'') + (selectedSlot===i?' selected':'');
-    if (selectedSlot === i) btn.style.borderColor = TEAM_COLORS[i];
-    btn.innerHTML = `<span class="tb-num" style="color:${TEAM_COLORS[i]}">Team ${i+1}</span><span class="tb-name">${takenSlots[i]||'Available'}</span>`;
-    if (!taken) btn.onclick = () => {
-      selectedSlot = i;
-      renderTeamGrid();
-      document.getElementById('group-name-inp').focus();
-    };
+    btn.innerHTML = `<span class="tb-num" style="color:${TEAM_COLORS[i]}">Team ${i+1}</span><span class="tb-name">${takenSlots[i] ? esc(takenSlots[i]) : 'Available'}</span>`;
+    if (!taken) {
+      btn.onclick = () => {
+        selectedSlot = i;
+        hideMsg('claim-msg');
+        renderTeamGrid();
+        document.getElementById('group-name-inp').focus();
+      };
+    } else {
+      btn.onclick = () => showMsg('claim-msg', `Team ${i+1} has already joined as "${esc(takenSlots[i])}". If that's your team, work on your teammate's laptop. Otherwise pick an Available number.`);
+    }
     grid.appendChild(btn);
+  }
+  renderFollowGrid();
+}
+
+function renderFollowGrid() {
+  const fg = document.getElementById('follow-grid');
+  if (!fg) return;
+  fg.innerHTML = '';
+  for (let i = 0; i < 6; i++) {
+    const joined = !!takenSlots[i];
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'team-btn ' + (joined ? 'follow-ok' : 'follow-wait');
+    btn.innerHTML = `<span class="tb-num" style="color:${TEAM_COLORS[i]}">Team ${i+1}</span><span class="tb-name">${joined ? 'Follow ' + esc(takenSlots[i]) : 'Laptop not joined yet'}</span>`;
+    btn.onclick = joined ? () => followTeam(i) : () => showMsg('follow-msg', `Team ${i+1} has not joined yet. Wait for your team's laptop to join, then tap again.`, 'warn');
+    fg.appendChild(btn);
   }
 }
 
+async function followTeam(i) {
+  viewOnly = true;
+  document.body.classList.add('view-only');
+  myTeam = {slot:i, name:takenSlots[i]};
+  ['s-team-tag','brief-team-tag','p-team-tag','v-team-tag'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = takenSlots[i] + ' (view only)';
+  });
+  const state = await getFromSheet('state');
+  applyPhase(state?.phase);
+  startPhasePolling();
+}
+
 async function joinTeam() {
-  if (selectedSlot === null) { toast('Pick a team number first','err'); return; }
+  if (selectedSlot === null) { showMsg('claim-msg','Step 1 is missing: tap a team number first.'); toast('Pick a team number first','err'); return; }
   const name = document.getElementById('group-name-inp').value.trim();
-  if (!name) { toast('Enter your group name','err'); return; }
+  if (!name) { showMsg('claim-msg','Step 2 is missing: type a group name, then tap Join.'); toast('Enter your group name','err'); return; }
+  const touch = window.matchMedia && window.matchMedia('(pointer:coarse)').matches;
+  if (touch && !confirm('This looks like a phone. If your team has a laptop, tap Cancel and use "Follow your team" below instead.')) return;
+  hideMsg('claim-msg');
   const btn = document.getElementById('join-btn');
   btn.disabled = true; btn.textContent = 'Joining…';
+  const res = await sendToSheet({action:'claim', slot:selectedSlot, name});
+  if (!res.ok) {
+    btn.disabled = false; btn.textContent = 'Join';
+    showMsg('claim-msg','Could not reach the game server. Check your Wi-Fi and tap Join again.');
+    return;
+  }
   myTeam = {slot:selectedSlot, name};
   localTeams[selectedSlot] = name;
-  await sendToSheet({action:'claim', slot:selectedSlot, name});
   ['s-team-tag','brief-team-tag','p-team-tag','v-team-tag'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.textContent = name;
@@ -611,6 +825,20 @@ async function joinTeam() {
 function showBriefScreen() {
   currentPhase = 'joined';
   goTo('screen-brief');
+}
+
+// ══════════════════════════════════════════════════════
+// MESSAGES
+// ══════════════════════════════════════════════════════
+function showMsg(id, html, kind) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = html;
+  el.className = 'form-msg show' + (kind === 'warn' ? ' warnmsg' : '');
+}
+function hideMsg(id) {
+  const el = document.getElementById(id);
+  if (el) { el.className = 'form-msg'; el.innerHTML = ''; }
 }
 
 // ══════════════════════════════════════════════════════
@@ -639,6 +867,11 @@ function loadRound(idx) {
   const body = document.getElementById('s-page-body');
   body.innerHTML = '';
 
+  // What / how long / what to submit
+  const guide = document.createElement('div');
+  guide.innerHTML = nowCardHTML('Right now: ' + cfg.label.replace('Round 0','Round ') + ', ' + cfg.title, ROUND_GUIDE[idx]);
+  body.appendChild(guide.firstElementChild);
+
   // Scenario card
   const sc = SCENARIOS[idx];
   const scCard = document.createElement('div');
@@ -646,7 +879,7 @@ function loadRound(idx) {
   scCard.innerHTML = `<div class="scenario-label">${sc.label}</div><div class="scenario-title">${sc.title}</div><div class="scenario-body">${sc.body}</div>`;
   body.appendChild(scCard);
 
-  // Data panel (rounds 0 and 1 only — pitch round doesn't need it)
+  // Data panel (rounds 0 and 1 only; pitch round doesn't need it)
   if (idx < 2) body.appendChild(buildDataPanel());
 
   // Show prior round results in Round 2+
@@ -657,7 +890,7 @@ function loadRound(idx) {
     if (priorPanel) {
       priorWrap.appendChild(priorPanel);
     } else {
-      priorWrap.innerHTML = '<div style="background:var(--light);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem;font-size:.82rem;color:var(--muted);">Submit your previous round answers to see them here for reference.</div>';
+      priorWrap.innerHTML = '<div class="tip"><span class="box-label">Your earlier answers</span>Answers you submitted in earlier rounds appear here for reference. Nothing was submitted from this device yet.</div>';
     }
     body.appendChild(priorWrap);
   }
@@ -665,12 +898,12 @@ function loadRound(idx) {
   // Tasks
   TASKS[idx].forEach(task => {
     if (task.isPitchBuilder) {
-      // Show task framing card before pitch builder
       const frameCard = document.createElement('div');
       frameCard.className = 'task-card';
       frameCard.innerHTML = `
         <div class="task-head">
           <div style="flex:1;">
+            <div class="task-code">Task R3</div>
             <div class="task-director">${task.director||''}</div>
             <div class="task-q">${task.q}</div>
           </div>
@@ -693,7 +926,7 @@ function renderTimer() {
   const m = Math.floor(Math.max(0,timerSec)/60);
   const s = Math.max(0,timerSec)%60;
   el.textContent = `${m}:${s.toString().padStart(2,'0')}`;
-  el.className = 'round-timer'+(timerSec<=30&&timerSec>0?' urgent':'');
+  el.className = 'round-timer'+(timerSec<=60?' warn':'');
 }
 
 // ══════════════════════════════════════════════════════
@@ -704,23 +937,25 @@ function buildDataPanel() {
   wrap.className = 'data-panel';
   wrap.innerHTML = `
     <div class="dp-head" onclick="toggleDP(this)">
-      <span>📊 Campaign Data — Back to School Bash</span>
-      <span class="dp-chev open">▲</span>
+      <span>Campaign data · Back to School Bash</span>
+      <span class="dp-chev open">Hide ▲</span>
     </div>
     <div class="dp-body" id="dpbody">
       <table class="dtable">
         <thead><tr>
-          <th>Metric</th>
-          <th>Post 1 · Reel<br><small style="font-weight:400;opacity:.65">Fri Aug 22</small></th>
-          <th>Post 2 · Gallery<br><small style="font-weight:400;opacity:.65">Sat Aug 23</small></th>
-          <th>Post 3 · Reel<br><small style="font-weight:400;opacity:.65">Mon Aug 25</small></th>
+          <th>Row</th>
+          <th>Post 1 · Reel<br><small style="font-weight:400;opacity:.8">Fri Aug 22</small></th>
+          <th>Post 2 · Gallery<br><small style="font-weight:400;opacity:.8">Sat Aug 23</small></th>
+          <th>Post 3 · Reel<br><small style="font-weight:400;opacity:.8">Mon Aug 25</small></th>
         </tr></thead>
-        <tbody>${POST_DATA.map(r=>`<tr${r.tot?' class="tot"':''}><td>${r.label}</td><td${r.hi&&r.hi[0]?' class="hi"':''}>${r.p1}</td><td${r.hi&&r.hi[1]?' class="hi"':''}>${r.p2}</td><td${r.hi&&r.hi[2]?' class="hi"':''}>${r.p3}</td></tr>`).join('')}</tbody>
+        <tbody>${POST_DATA.map(r=>`<tr${r.tot?' class="tot"':(r.nf?' class="nf"':'')}><td>${r.label}</td><td${r.hi&&r.hi[0]?' class="hi"':''}>${r.p1}</td><td${r.hi&&r.hi[1]?' class="hi"':''}>${r.p2}</td><td${r.hi&&r.hi[2]?' class="hi"':''}>${r.p3}</td></tr>`).join('')}</tbody>
       </table>
       <div class="formula-strip">
-        <div><strong>Engagement Rate</strong>= Interactions ÷ Views × 100</div>
-        <div><strong>Non-follower Views</strong>= Total Views × Non-follower %</div>
-        <div><strong>Follower Conversion</strong>= New Followers ÷ Total Views × 100</div>
+        <span class="box-label" style="color:var(--info);">Formulas</span>
+        <div><b>Engagement rate (%)</b> = Total Interactions ÷ Total Views × 100</div>
+        <div><b>Non-follower views</b> = Total Views × (Non-follower % ÷ 100)</div>
+        <div><b>Follower conversion rate (%)</b> = New Followers ÷ Total Views × 100</div>
+        <div class="muted">★ = highest value in that row. Total Interactions = Likes + Shares + Saves + Comments.</div>
       </div>
     </div>`;
   return wrap;
@@ -732,7 +967,7 @@ function toggleDP(head) {
   const open = ch.classList.contains('open');
   body.style.display = open?'none':'block';
   ch.classList.toggle('open',!open);
-  ch.textContent = open?'▼':'▲';
+  ch.textContent = open?'Show ▼':'Hide ▲';
 }
 
 // ══════════════════════════════════════════════════════
@@ -743,35 +978,51 @@ function buildTaskCard(task) {
   card.className = 'task-card';
   card.id = 'task-'+task.id;
   let h = `<div class="task-head"><div style="flex:1;">`;
+  h += `<div class="task-code">Task ${task.id.toUpperCase()}${task.submitNote ? ' · ' + task.submitNote : ''}</div>`;
   if (task.director) h += `<div class="task-director">${task.director}</div>`;
   h += `<div class="task-q">${task.q}</div></div>`;
   if (task.pts) h += `<span class="pts-badge">${task.pts} pts</span>`;
+  else if (task.pts === 0) h += `<span class="pts-badge zero">Not scored</span>`;
   h += `</div>`;
   let b = `<div class="task-body">`;
   if (task.context) b += `<div class="context-box">${task.context}</div>`;
+  if (task.define) b += `<div class="tip"><span class="box-label">Key term</span>${task.define}</div>`;
+  if (task.formula) b += `<div class="fml">${task.formula}</div>`;
   b += `<div class="ans-area">`;
   (task.fields||[]).forEach((field, i) => {
     const lbl = typeof field === 'string' ? field : field.label;
     const fid = typeof field === 'string' ? `a-${task.id}-${i}` : `a-${task.id}-${field.id}`;
     const ftype = typeof field === 'object' ? field.type : 'text';
-    b += `<div class="ans-row"><span class="ans-label">${lbl}</span>`;
+    b += `<div class="ans-row"><label class="ans-label" for="${fid}">${lbl}</label><div class="ans-ctl">`;
     if (ftype === 'select') {
       const opts = (field.options||[]).map(o => `<option>${o}</option>`).join('');
-      b += `<select class="ans-input" id="${fid}" style="flex:1;">${opts}</select>`;
+      b += `<select class="ans-input" id="${fid}">${opts}</select>`;
     } else if (ftype === 'number') {
-      b += `<input class="ans-input" type="number" id="${fid}" placeholder="${field.placeholder||'…'}" step="any" />`;
+      b += `<input class="ans-input" type="number" inputmode="decimal" id="${fid}" placeholder="${field.placeholder||'…'}" step="any" />`;
+    } else if (field.long) {
+      b += `<textarea class="ans-input" id="${fid}" placeholder="${field.placeholder||'…'}"></textarea>`;
     } else {
       b += `<input class="ans-input" id="${fid}" placeholder="${field.placeholder||'…'}" />`;
     }
-    b += `</div>`;
+    if (field.unit) b += `<span class="ans-unit">${field.unit}</span>`;
+    b += `</div></div>`;
   });
   b += `</div>`;
+  if (task.hint) b += `<div class="tip"><span class="box-label">Hint</span>${task.hint}</div>`;
+  if (task.example) b += `<div class="example"><span class="box-label">Example of a strong answer (different brand)</span>${task.example}</div>`;
   if (task.pts !== undefined) {
-    b += `<button class="sub-btn" id="sub-${task.id}" onclick="submitTask('${task.id}',${task.pts})">Submit</button>`;
-    b += `<div class="sub-status" id="sts-${task.id}" style="display:none;"><span class="sub-dot"></span><span id="sts-txt-${task.id}">Submitted ✓</span></div>`;
+    b += `<div class="form-msg" id="msg-${task.id}" role="alert"></div>`;
+    b += `<button class="sub-btn" id="sub-${task.id}" onclick="submitTask('${task.id}',${task.pts})">Submit ${task.id.toUpperCase()}</button>`;
+    b += `<div class="sub-status" id="sts-${task.id}" style="display:none;"><span class="sub-dot"></span><span id="sts-txt-${task.id}">Submitted. Answers locked.</span></div>`;
   }
   b += `</div>`;
   card.innerHTML = h+b;
+  // Clear the red "missing" outline as soon as a field is filled in
+  card.querySelectorAll('.ans-input').forEach(el => {
+    const clear = () => el.classList.remove('missing');
+    el.addEventListener('input', clear);
+    el.addEventListener('change', clear);
+  });
   return card;
 }
 
@@ -783,41 +1034,35 @@ function buildPitchBuilder() {
   const wrap = document.createElement('div');
   wrap.className = 'pitch-builder';
   wrap.id = 'pitch-builder';
+  const fieldsHTML = PITCH_FIELDS.map(f => {
+    const ctl = f.tag === 'textarea'
+      ? `<textarea id="${f.id}" placeholder="${esc(f.ask)}" oninput="updateSlide()" maxlength="${f.max}"></textarea>`
+      : `<input id="${f.id}" placeholder="${esc(f.ask)}" oninput="updateSlide()" maxlength="${f.max}" />`;
+    return `<div class="pb-field">
+        <label for="${f.id}">${f.label} <span class="pb-time">${f.time}</span></label>
+        <div class="char-hint">${f.ask} ${f.hint} Max ${f.max} characters.</div>
+        ${ctl}
+        <div class="example"><span class="box-label">Example (fictional coffee shop)</span>${f.example}</div>
+      </div>`;
+  }).join('');
   wrap.innerHTML = `
     <div class="pb-head">
-      <div>
-        <div class="pb-head-title">Your Pitch Deck</div>
-        <div class="pb-head-sub">Fill in the fields — the slide preview updates as you type</div>
-      </div>
+      <div class="pb-head-title">Your pitch deck</div>
+      <div class="pb-head-sub">Fill in all four parts. Timings add up to a 1-minute pitch. The slide preview updates as you type.</div>
     </div>
     <div class="pb-tabs">
-      <div class="pb-tab active" onclick="pbTab('edit',this)">✏️ Edit</div>
-      <div class="pb-tab" onclick="pbTab('preview',this)">👁 Slide Preview</div>
+      <div class="pb-tab active" onclick="pbTab('edit',this)">Edit</div>
+      <div class="pb-tab" onclick="pbTab('preview',this)">Slide preview</div>
     </div>
     <div id="pb-edit" class="pb-edit">
-      <div class="pb-field">
-        <label>Hook — what surprised you most? (10–15 sec)</label>
-        <input id="pb-hook" placeholder="Start with something surprising from the data…" oninput="updateSlide()" maxlength="120" />
-        <div class="char-hint">Keep it to one punchy sentence.</div>
-      </div>
-      <div class="pb-field">
-        <label>Key Insight — best post + your engagement rate finding (15–30 sec)</label>
-        <textarea id="pb-insight" placeholder="What did the numbers tell you? Cite specific figures from your Round 1 results…" oninput="updateSlide()" maxlength="220"></textarea>
-      </div>
-      <div class="pb-field">
-        <label>Strategy — 3 post formats, schedule, key metric (30–50 sec)</label>
-        <textarea id="pb-strategy" placeholder="What format, what timing, what to boost, what metric to track…" oninput="updateSlide()" maxlength="280"></textarea>
-      </div>
-      <div class="pb-field">
-        <label>Gap — one thing you need to know (50–60 sec)</label>
-        <input id="pb-gap" placeholder="What would you need to know that this data does not show?" oninput="updateSlide()" maxlength="120" />
-      </div>
+      ${fieldsHTML}
+      <div class="form-msg" id="msg-r3a" role="alert"></div>
       <button class="sub-btn" id="sub-r3a" onclick="submitPitch()">Submit pitch deck</button>
-      <div class="sub-status" id="sts-r3a" style="display:none;"><span class="sub-dot"></span><span>Pitch deck submitted</span></div>
+      <div class="sub-status" id="sts-r3a" style="display:none;"><span class="sub-dot"></span><span>Pitch deck submitted. Your instructor can see it.</span></div>
     </div>
     <div id="pb-preview" class="pb-preview" style="display:none;">
       <div class="slide-frame">
-        <div class="slide-team" id="sl-team">${myTeam?.name||'Your Team'}</div>
+        <div class="slide-team" id="sl-team">${esc(myTeam?.name||'Your Team')}</div>
         <div class="slide-hook" id="sl-hook"><span class="slide-placeholder">Your hook will appear here…</span></div>
         <div class="slide-grid">
           <div class="slide-cell insight">
@@ -839,13 +1084,14 @@ function buildPitchBuilder() {
         </div>
       </div>
     </div>`;
+  wrap.querySelectorAll('input,textarea').forEach(el => el.addEventListener('input', () => el.classList.remove('missing')));
   return wrap;
 }
 
 function pbTab(which, btn) {
   document.querySelectorAll('.pb-tab').forEach(t=>t.classList.remove('active'));
   btn.classList.add('active');
-  document.getElementById('pb-edit').style.display = which==='edit'?'block':'none';
+  document.getElementById('pb-edit').style.display = which==='edit'?'flex':'none';
   document.getElementById('pb-preview').style.display = which==='preview'?'block':'none';
   if (which==='preview') updateSlide();
 }
@@ -858,7 +1104,7 @@ function updateSlide() {
   const set = (id, val, placeholder) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.innerHTML = val ? val : `<span class="slide-placeholder">${placeholder}</span>`;
+    el.innerHTML = val ? esc(val) : `<span class="slide-placeholder">${placeholder}</span>`;
   };
   set('sl-hook', hook, 'Your hook will appear here…');
   set('sl-insight', insight, 'Insight…');
@@ -873,33 +1119,69 @@ async function submitPitch() {
   const insight = document.getElementById('pb-insight')?.value||'';
   const strategy = document.getElementById('pb-strategy')?.value||'';
   const gap = document.getElementById('pb-gap')?.value||'';
-  if (!hook && !insight && !strategy) { toast('Fill in at least the hook and insight first','err'); return; }
+  const vals = {'pb-hook':hook, 'pb-insight':insight, 'pb-strategy':strategy, 'pb-gap':gap};
+  const missing = PITCH_FIELDS.filter(f => !vals[f.id].trim());
   const btn = document.getElementById('sub-r3a');
+  if (!hook && !insight && !strategy) {
+    missing.forEach(f => document.getElementById(f.id)?.classList.add('missing'));
+    showMsg('msg-r3a', 'Nothing to send yet. Fill in at least the <b>Hook</b> and <b>Insight</b> (ideally all four parts) before submitting.');
+    toast('Fill in at least the hook and insight first','err');
+    return;
+  }
+  const sig = missing.map(f=>f.id).join('|');
+  if (missing.length && warnedMissing.r3a !== sig) {
+    warnedMissing.r3a = sig;
+    missing.forEach(f => document.getElementById(f.id)?.classList.add('missing'));
+    showMsg('msg-r3a', `Still empty: <b>${missing.map(f=>f.label).join(', ')}</b>. You can submit only once. Fill these in, or tap <b>Submit anyway</b>.`, 'warn');
+    btn.textContent = 'Submit anyway'; btn.classList.add('confirm');
+    return;
+  }
+  hideMsg('msg-r3a');
+  btn.classList.remove('confirm');
   btn.disabled = true; btn.textContent = 'Submitting…';
-  await sendToSheet({
+  const res = await sendToSheet({
     action:'submit', team:myTeam?.name||'Unknown', slot:myTeam?.slot??-1,
     taskId:'r3a', maxPts:5,
     answers:`Hook: ${hook} | Insight: ${insight} | Strategy: ${strategy} | Gap: ${gap}`,
     timestamp:new Date().toISOString(),
   });
-  btn.textContent = '✓ Submitted';
+  if (!res.ok) {
+    btn.disabled = false; btn.textContent = 'Submit pitch deck';
+    showMsg('msg-r3a', 'Could not reach the game server, so nothing was sent. Check your Wi-Fi and tap Submit again.');
+    return;
+  }
+  btn.textContent = 'Submitted';
   const sts = document.getElementById('sts-r3a');
   if (sts) sts.style.display = 'flex';
   toast('Pitch deck submitted!','ok');
+}
+
+function renderPitchNotes() {
+  const box = document.getElementById('p-notes');
+  if (!box) return;
+  const parts = PITCH_FIELDS.map(f => ({f, v:(document.getElementById(f.id)?.value||'').trim()}));
+  if (!parts.some(p => p.v)) return;
+  box.innerHTML = parts.map(p => `<div><b>${p.f.label}</b> <span class="muted small">(${p.f.time})</span><br>${p.v ? esc(p.v) : '<span class="muted">(empty)</span>'}</div>`).join('');
 }
 
 // ══════════════════════════════════════════════════════
 // SUBMIT
 // ══════════════════════════════════════════════════════
 async function submitTask(taskId, maxPts) {
-  // Collect answers — try both old numeric index and new named field ids
+  // Collect answers (order and format unchanged: joined with ' | ')
   const answers = [];
+  const missing = [];
+  const badFormat = [];
   const task = TASKS.flat().find(t => t.id === taskId);
   if (task && task.fields) {
     task.fields.forEach((field, i) => {
       const fid = typeof field === 'string' ? `a-${taskId}-${i}` : `a-${taskId}-${field.id}`;
       const el = document.getElementById(fid);
-      answers.push(el ? el.value.trim() : '');
+      const v = el ? el.value.trim() : '';
+      answers.push(v);
+      const lbl = typeof field === 'string' ? field : field.label;
+      if (el && el.validity && el.validity.badInput) { badFormat.push(lbl); el.classList.add('missing'); }
+      else if (!v || v === 'Select…') { missing.push(lbl); if (el) el.classList.add('missing'); }
     });
   } else {
     let i = 0;
@@ -908,24 +1190,50 @@ async function submitTask(taskId, maxPts) {
       i++;
     }
   }
-  if (answers.every(a=>!a)) { toast('Fill in at least one answer first','err'); return; }
+  const btn = document.getElementById('sub-'+taskId);
+  if (badFormat.length) {
+    showMsg('msg-'+taskId, `Numbers only, please: <b>${badFormat.join(', ')}</b>. Type digits and a decimal point, with no % sign, commas or spaces.`);
+    toast('Check the number format','err');
+    return;
+  }
+  if (answers.every(a=>!a || a === 'Select…')) {
+    showMsg('msg-'+taskId, `Nothing filled in yet. Enter: <b>${missing.join(', ')}</b>.`);
+    toast('Fill in at least one answer first','err');
+    return;
+  }
+  const sig = missing.join('|');
+  if (missing.length && warnedMissing[taskId] !== sig) {
+    warnedMissing[taskId] = sig;
+    showMsg('msg-'+taskId, `Still missing: <b>${missing.join(', ')}</b>. Each task can be submitted only once and blanks are marked wrong. Fill them in, or tap <b>Submit anyway</b>.`, 'warn');
+    btn.textContent = 'Submit anyway'; btn.classList.add('confirm');
+    return;
+  }
+  hideMsg('msg-'+taskId);
+  btn.classList.remove('confirm');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+  const res = await sendToSheet({
+    action:'submit', team:myTeam?.name||'Unknown', slot:myTeam?.slot??-1,
+    taskId, maxPts, answers:answers.join(' | '), timestamp:new Date().toISOString(),
+  });
+  if (!res.ok) {
+    btn.disabled = false; btn.textContent = 'Submit ' + taskId.toUpperCase();
+    showMsg('msg-'+taskId, 'Could not reach the game server, so nothing was sent. Check your Wi-Fi and tap Submit again.');
+    return;
+  }
   // Save answers for reference in later rounds
   submittedAnswers[taskId] = answers;
-  // Update prior results panel if visible
   const priorEl = document.getElementById('prior-results-wrap');
   if (priorEl) {
     const newPanel = buildPriorResultsPanel(currentRound);
     if (newPanel) { priorEl.innerHTML = ''; priorEl.appendChild(newPanel); }
   }
-  const btn = document.getElementById('sub-'+taskId);
-  btn.disabled = true; btn.textContent = 'Submitting…';
-  await sendToSheet({
-    action:'submit', team:myTeam?.name||'Unknown', slot:myTeam?.slot??-1,
-    taskId, maxPts, answers:answers.join(' | '), timestamp:new Date().toISOString(),
-  });
-  btn.textContent = '✓ Submitted';
+  btn.textContent = 'Submitted';
+  const card = document.getElementById('task-'+taskId);
+  if (card) card.querySelectorAll('.ans-input').forEach(el => { el.disabled = true; });
   const sts = document.getElementById('sts-'+taskId);
   if (sts) sts.style.display = 'flex';
+  const stsTxt = document.getElementById('sts-txt-'+taskId);
+  if (stsTxt) stsTxt.textContent = maxPts ? 'Submitted. Answers locked. Your results and the working are below.' : 'Submitted. Compare with the model answer below.';
   // Show correct answers
   showCorrectAnswers(taskId, task, answers);
   toast('Submitted!','ok');
@@ -940,9 +1248,8 @@ function showCorrectAnswers(taskId, task, studentAnswers) {
   if (existing) existing.remove();
   const reveal = document.createElement('div');
   reveal.className = 'answer-reveal';
-  reveal.style.cssText = 'margin-top:.7rem;border-radius:8px;overflow:hidden;border:1px solid var(--border);font-size:.85rem;';
 
-  let html = '';
+  let html = `<div class="reveal-head">${task.pts ? 'Your results' : 'Model answer'}</div>`;
   (task.fields||[]).forEach((field, i) => {
     const lbl = typeof field === 'string' ? field : field.label;
     const k = key[i];
@@ -961,7 +1268,7 @@ function showCorrectAnswers(taskId, task, studentAnswers) {
       } else if (isOpenEnded) {
         isCorrect = true;
       } else if (isMulti) {
-        // Multiple valid answers — check if student answer contains any of the valid tokens
+        // Multiple valid answers: check if student answer contains any of the valid tokens
         const validTokens = ca.replace('__multi__:','').split('|');
         isCorrect = validTokens.some(t => sv.includes(t.trim()));
       } else {
@@ -974,24 +1281,24 @@ function showCorrectAnswers(taskId, task, studentAnswers) {
       isCorrect = !isNaN(num) && Math.abs(num - correct) <= k.tol;
     }
 
-    const bg = isCorrect ? '#F0FFF4' : '#FFF5F5';
-    const borderColor = isCorrect ? '#86EFAC' : '#FCA5A5';
+    const unscored = task.pts === 0;
+    const bg = unscored ? '#FBF9F4' : (isCorrect ? '#EEF6EE' : '#FDF0F2');
+    const iconColor = unscored ? 'var(--ink)' : (isCorrect ? 'var(--ok)' : 'var(--err)');
     const displayAnswer = k.display || k.answer.replace(/^__multi__:[^,]+/,'').replace('__multi__:','');
-    const icon = isCorrect ? '✓' : '✗';
-    const iconColor = isCorrect ? '#166534' : '#CC0000';
+    const icon = unscored ? '' : (isCorrect ? '✓' : '✗');
 
-    html += `<div style="background:${bg};border-bottom:1px solid ${borderColor};padding:.55rem .8rem;">`;
+    html += `<div style="background:${bg};border-bottom:1px solid var(--line);padding:.6rem .8rem;">`;
     html += `<div style="display:flex;align-items:flex-start;gap:.5rem;margin-bottom:${isCorrect?0:'.35rem'};">`;
-    html += `<span style="font-weight:700;color:${iconColor};flex-shrink:0;font-size:1rem;">${icon}</span>`;
-    html += `<div style="flex:1;"><span style="color:var(--muted);font-size:.78rem;">${lbl}</span>`;
+    if (icon) html += `<span style="font-weight:700;color:${iconColor};flex-shrink:0;font-size:1.05rem;">${icon}</span>`;
+    html += `<div style="flex:1;"><span style="color:var(--muted);font-size:.85rem;">${lbl}</span>`;
     if (!isCorrect) {
-      html += `<br><span style="font-size:.78rem;color:var(--muted);">You answered: <em>${studentVal||'blank'}</em></span>`;
+      html += `<br><span style="font-size:.85rem;color:var(--muted);">You answered: <em>${esc(studentVal)||'blank'}</em></span>`;
     }
     html += `</div>`;
     html += `<strong style="color:${iconColor};flex-shrink:0;">${displayAnswer}</strong>`;
     html += `</div>`;
     if (!isCorrect || k.tol === null) {
-      html += `<div style="font-size:.78rem;color:#555;line-height:1.55;padding-left:1.5rem;margin-top:.2rem;">${k.working}</div>`;
+      html += `<div style="font-size:.85rem;color:var(--ink);line-height:1.55;padding-left:1.5rem;margin-top:.2rem;">${k.working}</div>`;
     }
     html += `</div>`;
   });
@@ -1006,9 +1313,8 @@ function showCorrectAnswers(taskId, task, studentAnswers) {
 function buildPriorResultsPanel(roundIdx) {
   // Build a locked read-only view of all prior submissions
   const priorRounds = [];
-  
+
   if (roundIdx >= 1) {
-    // Show Round 1 results
     const r1labels = {
       r1a: [['Post 1 ER','p1er'],['Post 2 ER','p2er'],['Post 3 ER','p3er']],
       r1b: [['Post 1 non-follower views','p1nf'],['Post 2 non-follower views','p2nf'],['Post 3 non-follower views','p3nf']],
@@ -1022,18 +1328,17 @@ function buildPriorResultsPanel(roundIdx) {
       fields.forEach(([lbl, fid], i) => {
         const val = answers[i] || '—';
         if (val && val !== '—' && val !== 'Select…') {
-          r1rows += `<tr><td>${lbl}</td><td style="font-weight:600;color:var(--green);">${val}</td></tr>`;
+          r1rows += `<tr><td>${lbl}</td><td style="font-weight:600;">${esc(val)}</td></tr>`;
         }
       });
     });
-    if (r1rows) priorRounds.push({title:'📋 Your Round 1 Results', rows:r1rows});
+    if (r1rows) priorRounds.push({title:'Your Round 1 answers', rows:r1rows});
   }
 
   if (roundIdx >= 2) {
-    // Show Round 2 results
     const r2labels = {
       r2a: [['Best reach post','bestpost'],['Non-follower views','bestnf']],
-      r2b: [['Format with more reach','format'],['Zero comments — problem?','comments']],
+      r2b: [['Format with more reach','format'],['Zero comments: problem?','comments']],
       r2c: [['Post to boost','boost'],['Post 1 format next year','fmt1'],['Post 2 format next year','fmt2'],['Post 3 format next year','fmt3']],
       r2d: [['Success metric','metric']],
     };
@@ -1044,11 +1349,11 @@ function buildPriorResultsPanel(roundIdx) {
       fields.forEach(([lbl], i) => {
         const val = answers[i] || '—';
         if (val && val !== '—' && val !== 'Select…') {
-          r2rows += `<tr><td>${lbl}</td><td style="font-weight:600;color:var(--teal);">${val}</td></tr>`;
+          r2rows += `<tr><td>${lbl}</td><td style="font-weight:600;">${esc(val)}</td></tr>`;
         }
       });
     });
-    if (r2rows) priorRounds.push({title:'📋 Your Round 2 Analysis', rows:r2rows});
+    if (r2rows) priorRounds.push({title:'Your Round 2 answers', rows:r2rows});
   }
 
   if (!priorRounds.length) return null;
@@ -1061,7 +1366,7 @@ function buildPriorResultsPanel(roundIdx) {
     panel.innerHTML = `
       <div class="dp-head">
         <span>${title}</span>
-        <span class="dp-chev open">▲</span>
+        <span class="dp-chev open">Hide ▲</span>
       </div>
       <div class="dp-body">
         <table class="dtable">
@@ -1074,7 +1379,7 @@ function buildPriorResultsPanel(roundIdx) {
       const open = ch.classList.contains('open');
       body.style.display = open ? 'none' : 'block';
       ch.classList.toggle('open', !open);
-      ch.textContent = open ? '▼' : '▲';
+      ch.textContent = open ? 'Show ▼' : 'Hide ▲';
     };
     wrap.appendChild(panel);
   });
@@ -1097,18 +1402,21 @@ async function renderVoteButtons() {
     const name = teams[i] || `Team ${i+1}`;
     const isOwn = myTeam?.slot === i;
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.className = 'vote-btn' + (isOwn?' own-team':'');
-    btn.innerHTML = `<span class="vote-name">${name}</span><span class="vote-note">${isOwn?'Your team':'Tap to vote'}</span>`;
+    btn.innerHTML = `<span class="vote-name">${esc(name)}</span><span class="vote-note">${isOwn?'Your team (cannot vote)':'Tap to vote'}</span>`;
     if (!isOwn && !hasVoted) {
       btn.onclick = async () => {
         if (hasVoted) return;
         hasVoted = true;
-        document.querySelectorAll('.vote-btn').forEach(b => { b.onclick=null; if(b===btn) b.classList.add('voted'); });
+        document.querySelectorAll('.vote-btn').forEach(b => { b.onclick=null; if(b===btn) { b.classList.add('voted'); const n=b.querySelector('.vote-note'); if(n) n.textContent='Your vote'; } });
         const vMsg = document.getElementById('voted-msg');
         if (vMsg) vMsg.style.display = 'block';
         await sendToSheet({action:'vote', slot:i, name, voterSlot:myTeam?.slot});
         toast('Vote submitted!','ok');
       };
+    } else if (isOwn) {
+      btn.onclick = () => toast('You cannot vote for your own team','err');
     }
     grid.appendChild(btn);
   }
@@ -1131,7 +1439,8 @@ window.addEventListener('DOMContentLoaded', () => {
   renderTeamGrid();
   loadTeamGrid();
   setInterval(loadTeamGrid, 5000);
-  startPhasePolling();
+  // Phase polling starts in joinTeam(), once this phone has a team.
+  document.getElementById('group-name-inp').addEventListener('keydown', e => { if (e.key === 'Enter') joinTeam(); });
 });
 </script>
 </body>
